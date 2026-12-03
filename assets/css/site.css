@@ -352,6 +352,18 @@ a.pill.is-primary:hover { background: var(--accent-strong); border-color: var(--
 }
 .metrics dt { font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 
+.scene-gallery { margin: 0 0 clamp(26px, 4vw, 46px); }
+.scene-orbits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.scene-orbits figure { margin: 0; }
+.scene-orbits picture { display: block; border-radius: var(--r-card); }
+.scene-orbits figcaption { margin-top: 8px; font-weight: 600; }
+.scene-credit { margin: 14px 0 0; color: var(--muted); }
+.scene-credit a { text-decoration: underline; text-underline-offset: 0.17em; }
+
+@media (max-width: 560px) {
+  .scene-orbits { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Real robot and its simulated counterpart: a card around a drag slider. */
 .r2s {
   margin: 0 0 clamp(40px, 4.2vw, 60px);
