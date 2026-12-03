@@ -12,6 +12,11 @@ const groups = [
         "poster": "assets/task-gallery/01_foundational_01_a1_ground_pickup_ep000000_primary_poster.jpg"
       },
       {
+        "name": "Garment Collection",
+        "src": "assets/task-gallery/07_b7_clothes_to_hamper_ep000008.mp4",
+        "poster": "assets/task-gallery/02_long_horizon_07_b7_clothes_to_hamper_ep000008_primary_poster.jpg"
+      },
+      {
         "name": "Fridge Opening",
         "src": "assets/task-gallery/03_a3_fridge_open_ep000000.mp4",
         "poster": "assets/task-gallery/01_foundational_03_a3_fridge_open_ep000000_primary_poster.jpg"
@@ -50,11 +55,6 @@ const groups = [
         "name": "Pedal-Bin Disposal",
         "src": "assets/task-gallery/05_b6_pedal_bin_ep000000.mp4",
         "poster": "assets/task-gallery/02_long_horizon_05_b6_pedal_bin_ep000000_primary_poster.jpg"
-      },
-      {
-        "name": "Garment Collection",
-        "src": "assets/task-gallery/07_b7_clothes_to_hamper_ep000008.mp4",
-        "poster": "assets/task-gallery/02_long_horizon_07_b7_clothes_to_hamper_ep000008_primary_poster.jpg"
       },
       {
         "name": "Cross-Room Bottle Retrieval",
