@@ -1,0 +1,138 @@
+{
+  "updated": "2026-12-08",
+  "unit": "Success rate (%)",
+
+  "policies": [
+    { "id": "act",     "name": "ACT",        "html": "ACT",                 "family": "IL" },
+    { "id": "fm_dit",  "name": "FM-DiT",     "html": "FM-DiT",              "family": "IL" },
+    { "id": "flash",   "name": "FLASH",      "html": "FLASH",               "family": "IL" },
+    { "id": "gr00t",   "name": "GR00T N1.7", "html": "GR00T N1.7",          "family": "VLA" },
+    { "id": "psi0",    "name": "Psi0",       "html": "&Psi;<sub>0</sub>",   "family": "VLA" },
+    { "id": "fast_wam","name": "Fast-WAM",   "html": "Fast-WAM",            "family": "WAM" }
+  ],
+
+  "families": {
+    "IL":  "Imitation learning without large-scale pretraining",
+    "VLA": "Vision-language-action model",
+    "WAM": "World action model"
+  },
+
+  "groups": [
+    { "id": "foundational", "name": "Foundational Interaction",  "short": "Foundational", "robot": "G1" },
+    { "id": "long_horizon", "name": "Long-Horizon Compositional", "short": "Long-horizon", "robot": "G1" },
+    { "id": "dexterous",    "name": "Dexterous Manipulation",     "short": "Dexterous",    "robot": "H2" }
+  ],
+
+  "robots": {
+    "G1": "Unitree G1 with Inspire hands",
+    "H2": "Unitree H2 with Sharpa Wave hands"
+  },
+
+  "tasks": [
+    { "id": "fridge_opening",          "name": "Fridge Opening",          "short": "Fridge",       "group": "foundational", "robot": "G1" },
+    { "id": "cabinet_closing",         "name": "Cabinet Closing",         "short": "Cabinet",      "group": "foundational", "robot": "G1" },
+    { "id": "trolley_pushing",         "name": "Trolley Pushing",         "short": "Trolley",      "group": "foundational", "robot": "G1" },
+    { "id": "basket_transport",        "name": "Basket Transport",        "short": "Basket",       "group": "foundational", "robot": "G1" },
+    { "id": "table_wiping",            "name": "Table Wiping",            "short": "Wiping",       "group": "foundational", "robot": "G1" },
+    { "id": "chair_positioning",       "name": "Chair Positioning",       "short": "Chair",        "group": "foundational", "robot": "G1" },
+    { "id": "garment_collection",      "name": "Garment Collection",      "short": "Garment",      "group": "foundational", "robot": "G1" },
+    { "id": "pedal_bin_disposal",      "name": "Pedal-Bin Disposal",      "short": "Pedal-bin",    "group": "long_horizon", "robot": "G1" },
+    { "id": "bimanual_bottle_opening", "name": "Bimanual Bottle Opening", "short": "Bottle",       "group": "dexterous",    "robot": "H2" },
+    { "id": "bimanual_pouring",        "name": "Bimanual Pouring",        "short": "Pouring",      "group": "dexterous",    "robot": "H2" }
+  ],
+
+  "simulation": {
+    "trials": 50,
+    "results": {
+      "act":      { "fridge_opening": 70, "cabinet_closing": 74, "trolley_pushing": 46, "basket_transport": 86, "table_wiping": 6, "chair_positioning": 26, "garment_collection": 84, "pedal_bin_disposal": 16, "bimanual_bottle_opening": 78, "bimanual_pouring": 12 },
+      "fm_dit":   { "fridge_opening": 28, "cabinet_closing": 12, "trolley_pushing": 54, "basket_transport": 72, "table_wiping": 10, "chair_positioning": 74, "garment_collection": 94, "pedal_bin_disposal": 32, "bimanual_bottle_opening": 12, "bimanual_pouring": 50 },
+      "flash":    { "fridge_opening": 34, "cabinet_closing": 10, "trolley_pushing": 48, "basket_transport": 46, "table_wiping": 46, "chair_positioning": 46, "garment_collection": 90, "pedal_bin_disposal": 22, "bimanual_bottle_opening": 8, "bimanual_pouring": 12 },
+      "gr00t":    { "fridge_opening": 74, "cabinet_closing": 84, "trolley_pushing": 72, "basket_transport": 88, "table_wiping": 40, "chair_positioning": 58, "garment_collection": 80, "pedal_bin_disposal": 66, "bimanual_bottle_opening": 10, "bimanual_pouring": 26 },
+      "psi0":     { "fridge_opening": 58, "cabinet_closing": 76, "trolley_pushing": 66, "basket_transport": 86, "table_wiping": 66, "chair_positioning": 38, "garment_collection": 74, "pedal_bin_disposal": 64, "bimanual_bottle_opening": 42, "bimanual_pouring": 68 },
+      "fast_wam": { "fridge_opening": 56, "cabinet_closing": 94, "trolley_pushing": 90, "basket_transport": 88, "table_wiping": 42, "chair_positioning": 28, "garment_collection": 88, "pedal_bin_disposal": 42, "bimanual_bottle_opening": 16, "bimanual_pouring": 46 }
+    }
+  },
+
+  "generalization": {
+    "variations": [
+      { "id": "V", "name": "Visual",            "trials": 100 },
+      { "id": "S", "name": "Spatial",           "trials": 50 },
+      { "id": "G", "name": "Object geometry",   "trials": 50 },
+      { "id": "I", "name": "Robot initial state", "trials": 50 },
+      { "id": "C", "name": "Cross-scene",       "trials": 50 }
+    ],
+    "tasks": ["cabinet_closing", "trolley_pushing", "basket_transport", "pedal_bin_disposal", "bimanual_pouring"],
+    "results": {
+      "act": {
+        "cabinet_closing":    { "V": 67, "S": 36, "G": 56, "I": 60, "C": 0 },
+        "trolley_pushing":    { "V": 23, "S": 16, "G": 0, "I": 36, "C": 2 },
+        "basket_transport":   { "V": 57, "S": 64, "G": 18, "I": 54, "C": 0 },
+        "pedal_bin_disposal": { "V": 15, "S": 4, "G": 0, "I": 18, "C": 0 },
+        "bimanual_pouring":   { "V": 0, "S": 0, "G": 0, "I": 4, "C": 0 }
+      },
+      "fm_dit": {
+        "cabinet_closing":    { "V": 24, "S": 8, "G": 28, "I": 28, "C": 0 },
+        "trolley_pushing":    { "V": 42, "S": 18, "G": 4, "I": 66, "C": 2 },
+        "basket_transport":   { "V": 14, "S": 22, "G": 4, "I": 20, "C": 0 },
+        "pedal_bin_disposal": { "V": 28, "S": 18, "G": 26, "I": 46, "C": 0 },
+        "bimanual_pouring":   { "V": 17, "S": 46, "G": 0, "I": 8, "C": 0 }
+      },
+      "flash": {
+        "cabinet_closing":    { "V": 11, "S": 10, "G": 16, "I": 12, "C": 0 },
+        "trolley_pushing":    { "V": 28, "S": 2, "G": 2, "I": 46, "C": 0 },
+        "basket_transport":   { "V": 2, "S": 6, "G": 0, "I": 30, "C": 0 },
+        "pedal_bin_disposal": { "V": 6, "S": 4, "G": 0, "I": 16, "C": 0 },
+        "bimanual_pouring":   { "V": 4, "S": 2, "G": 0, "I": 12, "C": 0 }
+      },
+      "gr00t": {
+        "cabinet_closing":    { "V": 70, "S": 38, "G": 68, "I": 70, "C": 2 },
+        "trolley_pushing":    { "V": 43, "S": 44, "G": 6, "I": 68, "C": 18 },
+        "basket_transport":   { "V": 35, "S": 34, "G": 10, "I": 14, "C": 0 },
+        "pedal_bin_disposal": { "V": 63, "S": 34, "G": 74, "I": 78, "C": 4 },
+        "bimanual_pouring":   { "V": 30, "S": 28, "G": 2, "I": 34, "C": 40 }
+      },
+      "psi0": {
+        "cabinet_closing":    { "V": 74, "S": 56, "G": 74, "I": 62, "C": 4 },
+        "trolley_pushing":    { "V": 51, "S": 26, "G": 0, "I": 72, "C": 0 },
+        "basket_transport":   { "V": 52, "S": 70, "G": 16, "I": 60, "C": 0 },
+        "pedal_bin_disposal": { "V": 50, "S": 32, "G": 64, "I": 58, "C": 0 },
+        "bimanual_pouring":   { "V": 45, "S": 84, "G": 4, "I": 64, "C": 26 }
+      },
+      "fast_wam": {
+        "cabinet_closing":    { "V": 80, "S": 62, "G": 80, "I": 80, "C": 14 },
+        "trolley_pushing":    { "V": 61, "S": 30, "G": 0, "I": 72, "C": 4 },
+        "basket_transport":   { "V": 8, "S": 4, "G": 0, "I": 16, "C": 0 },
+        "pedal_bin_disposal": { "V": 32, "S": 20, "G": 10, "I": 48, "C": 0 },
+        "bimanual_pouring":   { "V": 18, "S": 34, "G": 0, "I": 0, "C": 0 }
+      }
+    }
+  },
+
+  "sim2real": {
+    "robot": "G1",
+    "trials": 50,
+    "zero_shot": {
+      "tasks": ["basket_transport", "chair_positioning", "cabinet_closing"],
+      "results": {
+        "gr00t": { "basket_transport": { "sim": 88, "real": 60 }, "chair_positioning": { "sim": 58, "real": 30 }, "cabinet_closing": { "sim": 84, "real": 78 } },
+        "psi0":  { "basket_transport": { "sim": 86, "real": 54 }, "chair_positioning": { "sim": 38, "real": 16 }, "cabinet_closing": { "sim": 76, "real": 70 } },
+        "act":   { "basket_transport": { "sim": 86, "real": 50 }, "chair_positioning": { "sim": 26, "real": 0 }, "cabinet_closing": { "sim": 74, "real": 50 } }
+      }
+    },
+    "few_shot": {
+      "task": "pedal_bin_disposal",
+      "settings": [
+        { "id": "sim",        "name": "Sim",             "detail": "Simulation success of the simulation-trained checkpoint" },
+        { "id": "zero_shot",  "name": "Zero-shot",       "detail": "Simulation-trained checkpoint on the real robot" },
+        { "id": "real10",     "name": "10 real",         "detail": "Trained on 10 real demonstrations only" },
+        { "id": "sim_real10", "name": "Sim + 10 real",   "detail": "Simulation-trained checkpoint fine-tuned on 10 real demonstrations" }
+      ],
+      "results": {
+        "gr00t": { "sim": 66, "zero_shot": 0, "real10": 0, "sim_real10": 40 },
+        "psi0":  { "sim": 64, "zero_shot": 0, "real10": 0, "sim_real10": 20 },
+        "act":   { "sim": 16, "zero_shot": 0, "real10": 0, "sim_real10": 0 }
+      }
+    },
+    "metrics": { "pearson": 0.910, "mmrv": 0.004, "gap": 23.1, "pairs": 9 }
+  }
+}

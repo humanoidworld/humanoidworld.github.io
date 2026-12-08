@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard · Humanoid World</title>
+<meta name="description" content="Humanoid World leaderboard: success rates of humanoid policies in simulation, under within-scene and cross-scene variations, and on the real Unitree G1.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leaderboard · Humanoid World">
+<meta property="og:description" content="Humanoid World leaderboard: success rates of humanoid policies in simulation, under within-scene and cross-scene variations, and on the real Unitree G1.">
+<meta property="og:url" content="https://humanoidworld.github.io/leaderboard.html">
+<meta property="og:image" content="https://humanoidworld.github.io/assets/figs/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://humanoidworld.github.io/assets/figs/teaser.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logos/humanoid-h-color.png">
+<script>try{var t=localStorage.getItem("hw-theme-v2")||"light";document.documentElement.setAttribute("data-theme",t);if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0C1318"}catch(e){}document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#board">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand nav-wordmark" href="index.html" aria-label="Humanoid World, home">
+      <svg class="letter-h" viewBox="67 18 141 148" aria-hidden="true"><defs><filter id="nav-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.7"/></filter></defs><image href="assets/logos/humanoid-world.png" width="1398" height="194" filter="url(#nav-ink)"/></svg><span>umanoid World</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="index.html#world">Simulation World</a>
+      <a href="index.html#inside">Benchmark</a>
+      <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.8 12h2M19.2 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.3 14.5A8.3 8.3 0 0 1 9.5 3.7a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="l1" d="M4.5 8.5h15"/><path class="l2" d="M4.5 15.5h15"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<main id="main">
+  <header class="page-head" id="top">
+    <div class="container">
+      <h1 class="page-title">Leaderboard</h1>
+      <div class="tabs" role="tablist" aria-label="Leaderboard">
+        <button class="tab" role="tab" data-board="simulation" aria-selected="true">Simulation</button>
+        <button class="tab" role="tab" data-board="generalization" aria-selected="false">Generalization</button>
+        <button class="tab" role="tab" data-board="sim2real" aria-selected="false">Sim-to-Real</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="board-sec">
+    <div class="container">
+      <div class="board-head">
+        <h2 id="board-title" class="sr-only">Simulation</h2>
+        <div class="board-meta" id="board-meta"></div>
+      </div>
+      <div id="task-cards" class="task-cards" hidden></div>
+      <div id="board"></div>
+    </div>
+  </section>
+
+  <section class="section lb-evals" id="evaluation">
+    <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Evaluation Settings</h2>
+    </div>
+    <div class="evals">
+      <article class="card ecard reveal">
+        <div class="quad">
+          <figure><img src="assets/figs/tasks/fridge_opening_03.jpg" alt="Fridge opening" loading="lazy"><figcaption class="chip">Fridge opening</figcaption></figure>
+          <figure><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt="Trolley pushing" loading="lazy"><figcaption class="chip">Trolley pushing</figcaption></figure>
+          <figure><img src="assets/figs/tasks/garment_collection_03.jpg" alt="Garment collection" loading="lazy"><figcaption class="chip">Garment collection</figcaption></figure>
+          <figure><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt="Bimanual bottle opening" loading="lazy"><figcaption class="chip">Bimanual bottle opening</figcaption></figure>
+        </div>
+        <div class="card-body">
+          <h4><span class="n">01</span>Standard</h4>
+          <p>50 trials per policy and task</p>
+        </div>
+      </article>
+      <article class="card ecard reveal">
+        <div class="quad">
+          <figure><img src="assets/figs/eval/clean/v_texture.jpg" alt="Visual variation, texture" loading="lazy"><figcaption class="chip">Texture</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/s_bin.jpg" alt="Spatial variation, bin position" loading="lazy"><figcaption class="chip">Bin position</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/g_wider.jpg" alt="Object geometry variation, wider canister" loading="lazy"><figcaption class="chip">Wider canister</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/i_arm.jpg" alt="Robot initial-state variation, arm posture" loading="lazy" style="object-position:50% 55%"><figcaption class="chip">Arm posture</figcaption></figure>
+        </div>
+        <div class="card-body">
+          <h4><span class="n">02</span>Within-Scene</h4>
+          <p>Visual, spatial, geometry, and initial-state changes</p>
+        </div>
+      </article>
+      <article class="card ecard reveal">
+        <div class="quad">
+          <figure><img src="assets/figs/eval/clean/c_office.jpg" alt="Office lounge" loading="lazy"><figcaption class="chip">Office lounge</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/c_reception.jpg" alt="Reception hall" loading="lazy"><figcaption class="chip">Reception hall</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/c_event.jpg" alt="Event hall" loading="lazy"><figcaption class="chip">Event hall</figcaption></figure>
+          <figure><img src="assets/figs/eval/clean/c_sunlit.jpg" alt="Sunlit room" loading="lazy"><figcaption class="chip">Sunlit room</figcaption></figure>
+        </div>
+        <div class="card-body">
+          <h4><span class="n">03</span>Cross-Scene</h4>
+          <p>Unseen scenes, no fine-tuning</p>
+        </div>
+      </article>
+      <article class="card ecard reveal">
+        <div class="quad">
+          <figure><img src="assets/figs/eval/s2r_basket_sim.jpg" alt="Basket transport in simulation" loading="lazy"><figcaption class="chip sim">Sim</figcaption></figure>
+          <figure><img src="assets/figs/eval/s2r_basket_real.jpg" alt="Basket transport on the real G1" loading="lazy"><figcaption class="chip real">Real</figcaption></figure>
+          <figure><img src="assets/figs/eval/s2r_cabinet_sim.jpg" alt="Cabinet closing in simulation" loading="lazy"><figcaption class="chip sim">Sim</figcaption></figure>
+          <figure><img src="assets/figs/eval/s2r_cabinet_real.jpg" alt="Cabinet closing on the real G1" loading="lazy"><figcaption class="chip real">Real</figcaption></figure>
+        </div>
+        <div class="card-body">
+          <h4><span class="n">04</span>Sim-to-Real</h4>
+          <p>Real G1, zero-shot or 10 real demos</p>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-top">
+      <a class="brand nav-wordmark" href="index.html" aria-label="Humanoid World, home">
+      <svg class="letter-h" viewBox="67 18 141 148" aria-hidden="true"><defs><filter id="foot-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.7"/></filter></defs><image href="assets/logos/humanoid-world.png" width="1398" height="194" filter="url(#foot-ink)"/></svg><span>umanoid World</span>
+    </a>
+      <ul class="foot-logos" aria-label="Affiliations">
+        <li class="af-mars">
+          <img class="on-light" src="assets/logos/marslab.png" alt="MARS Lab" width="407" height="140" loading="lazy">
+          <img class="on-dark" src="assets/logos/marslab_white.png" alt="MARS Lab" width="407" height="140" loading="lazy">
+        </li>
+        <li class="af-ntu"><img src="assets/logos/ntu.png" alt="Nanyang Technological University, Singapore" width="1119" height="96" loading="lazy"></li>
+        <li class="af-sharpa">
+          <img class="on-light" src="assets/logos/sharpa.svg" alt="Sharpa" width="121" height="24" loading="lazy">
+          <img class="on-dark" src="assets/logos/sharpa_white.svg" alt="Sharpa" width="121" height="24" loading="lazy">
+        </li>
+        <li class="af-eaic">
+          <img class="on-light" src="assets/logos/eaic.png" alt="Embodied AI Centre Singapore" width="558" height="240" loading="lazy">
+          <img class="on-dark" src="assets/logos/eaic_white.png" alt="Embodied AI Centre Singapore" width="558" height="240" loading="lazy">
+        </li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Humanoid World · All results are taken from the paper.</span>
+      <a class="to-top" href="#top">Top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/leaderboard.js"></script>
+<script>
+(function () {
+  "use strict";
+  const boardEl = document.getElementById("board");
+  const cardsEl = document.getElementById("task-cards");
+  const tabs = document.querySelectorAll(".tab");
+  let data = null;
+  const view = { board: "simulation", filter: "all", state: { sortKey: null, sortDir: "desc" } };
+
+  // The first time the bars scroll into view they grow from zero; later updates animate from the previous width.
+  let seen = false;
+  const pending = [];
+  const reveal = function (set) {
+    if (seen) set();
+    else pending.push(set);
+  };
+  const io = "IntersectionObserver" in window
+    ? new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) {
+          seen = true;
+          requestAnimationFrame(function () { pending.splice(0).forEach(function (f) { f(); }); });
+          io.disconnect();
+        }
+      }, { threshold: 0.2 })
+    : null;
+
+  function parseHash() {
+    const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const [b, f] = h.split("/");
+    if (HW.boards[b]) {
+      view.board = b;
+      view.filter = f || HW.defaultFilter[b];
+    }
+  }
+
+  function setHash() {
+    const f = view.filter === HW.defaultFilter[view.board] ? "" : "/" + view.filter;
+    history.replaceState(null, "", "#" + view.board + f);
+  }
+
+  function taskCards(board) {
+    // Show the tasks behind the columns when a single group or task is selected.
+    let ids = [];
+    if (view.board === "simulation" && view.filter !== "all") ids = data.tasks.filter(function (t) { return t.group === view.filter; }).map(function (t) { return t.id; });
+    if (view.board === "generalization" && view.filter !== "all") ids = [view.filter];
+    if (view.board === "sim2real") ids = view.filter === "zero_shot" ? data.sim2real.zero_shot.tasks : [data.sim2real.few_shot.task];
+    if (ids.length < 2) { cardsEl.hidden = true; cardsEl.innerHTML = ""; return; }
+    cardsEl.hidden = false;
+    cardsEl.innerHTML = ids.map(function (id) {
+      const t = data.tasks.find(function (x) { return x.id === id; });
+      return '<div class="task-card"><img src="assets/figs/tasks/' + id + '_03.jpg" alt="" loading="lazy"><div>' + t.name + "<span>" + t.robot + "</span></div></div>";
+    }).join("");
+  }
+
+  function draw() {
+    const board = HW.boards[view.board](data, view.filter);
+    if (!view.state.sortKey || !board.columns.some(function (c) { return c.key === view.state.sortKey; })) {
+      view.state.sortKey = board.defaultSort;
+      view.state.sortDir = "desc";
+    }
+    const bt = document.getElementById("board-title");
+    if (bt) bt.textContent = board.title;
+    document.getElementById("board-meta").textContent = board.meta;
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.board === view.board)); });
+    taskCards(board);
+    HW.render(boardEl, data, board, {
+      state: view.state,
+      controls: true,
+      bars: true,
+      notes: true,
+      reveal: reveal,
+      updated: data.updated.replace(/-/g, "."),
+      onSort: draw,
+      onFilter: function (f) {
+        view.filter = f;
+        view.state.sortKey = null;
+        setHash();
+        draw();
+      },
+    });
+    // Sortable headers work from the keyboard too.
+    boardEl.querySelectorAll("th.sortable").forEach(function (th) { th.tabIndex = 0; });
+    if (io && !seen) io.observe(boardEl.querySelector(".bars-card"));
+  }
+
+  boardEl.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("th.sortable")) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (view.board === t.dataset.board) return;
+      view.board = t.dataset.board;
+      view.filter = HW.defaultFilter[view.board];
+      view.state.sortKey = null;
+      setHash();
+      draw();
+    });
+  });
+  window.addEventListener("hashchange", function () { parseHash(); view.state.sortKey = null; draw(); });
+
+  HW.load()
+    .then(function (d) {
+      data = d;
+      parseHash();
+      draw();
+    })
+    .catch(function () {
+      boardEl.innerHTML = '<div class="card load-error">The leaderboard loads data/leaderboard.json. Open the site through a web server, for example <code>python3 -m http.server</code>.</div>';
+    });
+})();
+</script>
+</body>
+</html>

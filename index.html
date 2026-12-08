@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World</title>
+<meta name="description" content="Humanoid World is a sim-to-real benchmark for humanoid loco-manipulation with 50 reconstructed real scenes, 1K interactive assets, 100 tasks, and two humanoids. MARS Lab, Nanyang Technological University, with Sharpa.">
+<meta property="og:title" content="Humanoid World">
+<meta property="og:description" content="A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://humanoidworld.github.io/">
+<meta property="og:image" content="https://humanoidworld.github.io/assets/figs/first.jpg">
+<meta property="og:image:width" content="2276">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://humanoidworld.github.io/assets/figs/first.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/logos/humanoid-h-color.png">
+<script>try{var t=localStorage.getItem("hw-theme-v2")||"light";document.documentElement.setAttribute("data-theme",t);if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0C1318"}catch(e){}document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/paper-cover.css">
+</head>
+<body>
+
+<a class="skip" href="#video">Skip to content</a>
+
+<section id="top" class="paper-cover" aria-label="Humanoid World cover">
+<div class="cover-scene"><div class="wall" aria-hidden="true"><div class="wall-row"><div><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""></div><div><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""></div><div><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""></div><div><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""></div><div><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""></div><div><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_sim.jpg" alt=""><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""></div><div><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_pouring_03.jpg" alt=""><img src="assets/figs/tasks/trolley_pushing_03.jpg" alt=""><img src="assets/figs/tasks/chair_positioning_03.jpg" alt=""></div></div><div class="wall-row"><div><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""></div><div><img src="assets/figs/tasks/garment_collection_03.jpg" alt=""><img src="assets/figs/tasks/bimanual_bottle_opening_03.jpg" alt=""><img src="assets/figs/tasks/table_wiping_03.jpg" alt=""><img src="assets/figs/tasks/cabinet_closing_03.jpg" alt=""><img src="assets/figs/r2s/cabinet_real.jpg" alt=""><img src="assets/figs/tasks/fridge_opening_03.jpg" alt=""><img src="assets/figs/tasks/basket_transport_03.jpg" alt=""><img src="assets/figs/tasks/pedal_bin_disposal_03.jpg" alt=""></div></div></div><div class="cover-shade"></div><svg class="cover-robots" viewBox="0 0 1096 1280" aria-hidden="true">
+  <defs><mask id="cover-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="1096" height="1280">
+    <rect width="1096" height="1280" fill="white"/>
+    <g transform="scale(1.660606 1.662338) translate(194 208) scale(.666667)" fill="black">
+      <path d="M232 232 Q244 228 255 222 L245 318 Q231 314 221 297 L206 281 196 275 Q224 269 232 250Z"/>
+      <path d="M455 444 L480 442 499 534 475 530 466 506 449 501 Q455 480 455 444Z"/>
+    </g>
+  </mask></defs>
+  <image href="assets/figs/cover-robots-cutout.png" width="1096" height="1280" mask="url(#cover-gaps)"/>
+</svg>
+<div class="cover-copy"><svg viewBox="99 348 1088 140" class="cover-logo" role="img" aria-label="Humanoid World"><defs><filter id="ink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="linear" slope="6" intercept="-3.7"/><feFuncG type="linear" slope="6" intercept="-3.7"/><feFuncB type="linear" slope="6" intercept="-3.7"/></feComponentTransfer></filter><mask id="wordmark" maskUnits="userSpaceOnUse" x="99" y="348" width="1088" height="140"><g filter="url(#ink)"><image href="assets/figs/first.jpg" width="2276" height="1280"/></g></mask></defs><rect x="99" y="348" width="1088" height="140" fill="white" mask="url(#wordmark)"/></svg><p>A Comprehensive Benchmark for Humanoid Loco-Manipulation<br class="wide-break"> from Simulation to the Real World</p>
+<dl><div><dt>100</dt><dd>Tasks</dd></div><div><dt>50</dt><dd>Scenes</dd></div><div><dt>1,000</dt><dd>Assets</dd></div></dl></div></div>
+<a href="#paper" class="cover-enter" aria-label="View paper and authors">⌄</a><svg class="tide" viewBox="0 24 150 28" preserveAspectRatio="none" aria-hidden="true"><defs><path id="wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs><use href="#wave" x="48" y="0" fill="#6abac999"/><use href="#wave" x="48" y="3" fill="#508497aa"/><use href="#wave" x="48" y="5" fill="#8fcfdbaa"/><use href="#wave" x="48" y="7" fill="var(--paper-wave)"/></svg></section>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand nav-wordmark" href="#top" aria-label="Humanoid World, back to top">
+      <svg class="letter-h" viewBox="67 18 141 148" aria-hidden="true"><defs><filter id="nav-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.7"/></filter></defs><image href="assets/logos/humanoid-world.png" width="1398" height="194" filter="url(#nav-ink)"/></svg><span>umanoid World</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="Sections">
+      <a href="#world">Simulation World</a>
+      <a href="#inside">Benchmark</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.8 12h2M19.2 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.3 14.5A8.3 8.3 0 0 1 9.5 3.7a8.3 8.3 0 1 0 10.8 10.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path class="l1" d="M4.5 8.5h15"/><path class="l2" d="M4.5 15.5h15"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+</header>
+
+<!-- ============ Paper header ============ -->
+<header class="masthead paper-meta" id="paper"><div class="container">
+<h1 class="paper-heading">
+  <img class="paper-wordmark" src="assets/logos/humanoid-world.png" width="1398" height="194" alt="Humanoid World:">
+  <span class="paper-subtitle">A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World</span>
+</h1>
+<p class="paper-authors"><span><a href="https://kuangjizuo.com/">Kuangji Zuo</a><sup>1,*</sup></span>, <span><a href="https://b1ue-jay.github.io/homepage/">Jiaqi Bai</a><sup>1,*</sup></span>, <span><a href="https://zhuoyuanyu.com/">Zhuoyuan Yu</a><sup>1,*</sup></span>, <span><a href="https://mhug.disi.unitn.it/people/wenqi-liang/">Wenqi Liang</a><sup>2</sup></span>, <span><a href="https://chuhaozhou99.github.io/Chuhao-Zhou/">Chuhao Zhou</a><sup>1</sup></span>, <span><a href="https://blyu413.github.io/">Bofan Lyu</a><sup>1</sup></span>, <span>Hengyu Dai<sup>1</sup></span>, <span>Junpeng Zhang<sup>1</sup></span>, <span>Tong Li<sup>1</sup></span>, <span>Yiyan He<sup>1</sup></span>, <span>Zhiqin Zhang<sup>1</sup></span>, <span>Fengrui Huang<sup>1</sup></span>, <span>Wenrui Hu<sup>1</sup></span>, <span>Daoyuan Zhu<sup>1</sup></span>, <span><a href="https://yuhangzhang.com/">Yuhang Zhang</a><sup>1</sup></span>, <span><a href="https://si-lhouette.github.io/">Yuman Gao</a><sup>3</sup></span>, <span><a href="https://jiajindou.com/">Jindou Jia</a><sup>1</sup></span>, <span><a href="https://scholar.google.com/citations?user=xrXqa8AAAAAJ">Jiahua Dong</a><sup>1,†</sup></span>, <span><a href="https://marsyang.site/">Jianfei Yang</a><sup>1,4,†</sup></span></p>
+<p class="paper-contributions"><span>* Equal contribution</span><span>† Corresponding authors</span></p>
+<p class="paper-units"><span><sup>1</sup> MARS Lab, Nanyang Technological University</span> <span><sup>2</sup> University of Trento</span> <span><sup>3</sup> Sharpa</span> <span><sup>4</sup> Singapore’s Embodied AI Centre</span></p><ul class="affils" aria-label="Affiliations">
+      <li class="af-mars">
+        <img class="on-light" src="assets/logos/marslab.png" alt="MARS Lab" width="407" height="140">
+        <img class="on-dark" src="assets/logos/marslab_white.png" alt="MARS Lab" width="407" height="140">
+      </li>
+      <li class="af-ntu"><img src="assets/logos/ntu.png" alt="Nanyang Technological University, Singapore" width="1119" height="96"></li>
+      <li class="af-x" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+      </li>
+      <li class="af-sharpa">
+        <img class="on-light" src="assets/logos/sharpa.svg" alt="Sharpa" width="121" height="24">
+        <img class="on-dark" src="assets/logos/sharpa_white.svg" alt="Sharpa" width="121" height="24">
+      </li>
+      <li class="af-x af-x2" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+      </li>
+      <li class="af-eaic">
+        <img class="on-light" src="assets/logos/eaic.png" alt="Embodied AI Centre Singapore" width="558" height="240">
+        <img class="on-dark" src="assets/logos/eaic_white.png" alt="Embodied AI Centre Singapore" width="558" height="240">
+      </li>
+    </ul>
+
+    <div class="links">
+      <a class="pill" href="https://arxiv.org/abs/2612.11498" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5zM13.5 3v5.5H19M8.8 13h6.4M8.8 16.8h6.4"/></svg>arXiv</a>
+      <span class="pill is-soon" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></svg>Code<em>Soon</em></span>
+      <a class="pill" href="#video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M10.2 8.6v6.8l5.4-3.4z" fill="currentColor" stroke="none"/></svg>Video</a>
+      <a class="pill" href="#citation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 7.5H5v5.2h4.5zM9.5 12.7c0 2.4-1.2 3.6-3.4 4.1M19 7.5h-4.5v5.2H19zM19 12.7c0 2.4-1.2 3.6-3.4 4.1"/></svg>BibTeX</a>
+      <a class="pill is-primary" href="leaderboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 19.5v-7M12 19.5v-15M18 19.5v-10"/></svg>Leaderboard</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Video ============ -->
+<section class="section" id="video">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Humanoid World in Action</h2>
+    </div>
+    <figure class="film reveal">
+      <div class="film-frame" id="film">
+        <video class="film-video" preload="none" playsinline data-poster="assets/figs/film_poster.jpg" data-film="assets/video/promo.mp4" aria-label="Humanoid World overview film"></video>
+        <button class="film-play" type="button" aria-label="Play the film (1:53)">
+          <span class="film-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19.2 12z"/></svg></span>
+          <span class="film-pill">Play film<span>1:53</span></span>
+        </button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ Overview ============ -->
+<section class="section" id="overview">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Overview</h2>
+    </div>
+    <figure class="fig-card reveal">
+      <button class="fig-zoom" type="button" data-zoom="assets/figs/teaser.jpg" aria-label="Enlarge Figure 1">
+        <img src="assets/figs/teaser_1200.jpg" srcset="assets/figs/teaser_1200.jpg 1200w, assets/figs/teaser.jpg 2400w" sizes="(max-width: 1260px) 92vw, 1200px" alt="Overview of Humanoid World: reconstructed scenes, task groups, and assets" loading="lazy" width="2400" height="1618">
+        <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2L20 20M10.5 7.8v5.4M7.8 10.5h5.4"/></svg></span>
+      </button>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ============ Method ============ -->
+<section class="section" id="world">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Simulation World</h2>
+    </div>
+
+    <article class="step first" id="m1">
+      <div class="step-text reveal">
+        <h3 class="h3"><span class="n">01</span><span class="nw">Real-to-Sim</span> Reconstruction</h3>
+        <p>Real rooms, LiDAR-scanned and rebuilt in 3D Gaussian Splatting.</p>
+        <dl class="metrics">
+          <div><dt>PSNR</dt><dd>25.74</dd></div>
+          <div><dt>SSIM</dt><dd>0.92</dd></div>
+          <div><dt>LPIPS</dt><dd>0.18</dd></div>
+        </dl>
+      </div>
+      <div class="step-media reveal">
+        <div class="media r-16x9 framed"><video class="loop" muted loop playsinline preload="none" data-poster="assets/figs/clips/scenes.jpg" data-src="assets/video/clips/scenes.mp4" aria-label="Fly-through of reconstructed scenes"></video></div>
+      </div>
+    </article>
+
+    <div class="scene-gallery reveal" role="group" aria-label="Reconstructed scene walkthroughs">
+      <div class="scene-orbits">
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/residential-interior-poster.jpg" data-src="assets/figs/scenes/residential-interior.mp4" aria-label="Walkthrough of the reconstructed residential interior"></video>
+          </div>
+          <figcaption>Residential Interior</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/fresh-produce-market-poster.jpg" data-src="assets/figs/scenes/fresh-produce-market.mp4" aria-label="Walkthrough of the reconstructed fresh produce market"></video>
+          </div>
+          <figcaption>Fresh Produce Market</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/industrial-equipment-room-poster.jpg" data-src="assets/figs/scenes/industrial-equipment-room.mp4" aria-label="Walkthrough of the reconstructed industrial equipment room"></video>
+          </div>
+          <figcaption>Industrial Equipment Room</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/open-plan-office-poster.jpg" data-src="assets/figs/scenes/open-plan-office.mp4" aria-label="Walkthrough of the reconstructed open-plan office"></video>
+          </div>
+          <figcaption>Open-Plan Office</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/hotel-room-poster.jpg" data-src="assets/figs/scenes/hotel-room.mp4" aria-label="Walkthrough of the reconstructed hotel room"></video>
+          </div>
+          <figcaption>Hotel Room</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/screening-room-poster.jpg" data-src="assets/figs/scenes/screening-room.mp4" aria-label="Walkthrough of the reconstructed screening room"></video>
+          </div>
+          <figcaption>Screening Room</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/furniture-showroom-poster.jpg" data-src="assets/figs/scenes/furniture-showroom.mp4" aria-label="Walkthrough of the reconstructed furniture showroom"></video>
+          </div>
+          <figcaption>Furniture Showroom</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/dining-area-poster.jpg" data-src="assets/figs/scenes/dining-area.mp4" aria-label="Walkthrough of the reconstructed dining area"></video>
+          </div>
+          <figcaption>Dining Area</figcaption>
+        </figure>
+        <figure>
+          <div class="media r-16x9 framed">
+            <video class="loop" muted loop playsinline preload="none" poster="assets/figs/scenes/public-laundry-room-poster.jpg" data-src="assets/figs/scenes/public-laundry-room.mp4" aria-label="Walkthrough of the reconstructed public laundry room"></video>
+          </div>
+          <figcaption>Public Laundry Room</figcaption>
+        </figure>
+      </div>
+      <p class="scene-credit">These scenes were reconstructed using <a href="https://www.kosmoai.com/">Kosmo</a>.</p>
+    </div>
+
+    <div class="r2s reveal" id="r2s">
+      <div class="r2s-head">
+        <div class="seg" role="tablist" aria-label="Room">
+          <button type="button" role="tab" aria-selected="true" data-pos="56.3" data-real="assets/figs/r2s/aligned/chair_real.jpg" data-sim="assets/figs/r2s/aligned/chair_sim.jpg">Chair</button>
+          <button type="button" role="tab" aria-selected="false" data-pos="37.5" data-real="assets/figs/r2s/aligned/basket_real.jpg" data-sim="assets/figs/r2s/aligned/basket_sim.jpg">Basket</button>
+          <button type="button" role="tab" aria-selected="false" data-pos="53.1" data-real="assets/figs/r2s/aligned/cabinet_real.jpg" data-sim="assets/figs/r2s/aligned/cabinet_sim.jpg">Cabinet</button>
+          <button type="button" role="tab" aria-selected="false" data-pos="43.2" data-real="assets/figs/r2s/aligned/bin_real.jpg" data-sim="assets/figs/r2s/aligned/bin_sim.jpg">Pedal bin</button>
+        </div>
+      </div>
+      <div class="cmp" id="cmp" style="--pos:56.3%">
+        <img class="cmp-real" src="assets/figs/r2s/aligned/chair_real.jpg" alt="Real Unitree G1" width="1280" height="720" loading="lazy" draggable="false">
+        <img class="cmp-sim" src="assets/figs/r2s/aligned/chair_sim.jpg" alt="Simulated Unitree G1 in the reconstructed room" width="1280" height="720" loading="lazy" draggable="false">
+        <button type="button" class="room-arrow prev" aria-label="Previous scene">‹</button>
+        <button type="button" class="room-arrow next" aria-label="Next scene">›</button>
+        <span class="cmp-tag cmp-tag-real">Real</span>
+        <span class="cmp-tag cmp-tag-sim">Simulation</span>
+        <div class="cmp-handle" aria-hidden="true"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+        <input class="cmp-range" type="range" min="0" max="100" value="56.3" step="0.5" aria-label="Move the divider between the real and simulated views">
+      </div>
+    </div>
+
+    <article class="step stack asset-showcase" id="m2" aria-labelledby="asset-title">
+      <div class="step-text"><h3 class="h3" id="asset-title"><span class="n">02</span>Interactive Assets</h3>
+      <p>1K physically validated assets in Newton.</p></div>
+      <div class="asset-stage" role="region" aria-label="Interactive asset demonstrations" tabindex="0"><div class="asset-card" data-position="current" data-view="0"><div class="asset-frame"><img src="assets/figs/clips/asset-overview.jpg" alt="" loading="lazy"></div><button type="button" aria-label="Show interactive asset overview"></button></div>
+<div class="asset-card" data-position="next" data-view="1" data-src="assets/video/clips/asset-liquid.mp4"><div class="asset-frame"><img src="assets/figs/clips/asset-liquid.jpg" alt="" loading="lazy"></div><button type="button" aria-label="Show top-left interaction"></button></div>
+<div class="asset-card" data-position="away" data-view="2" data-src="assets/video/clips/asset-articulated.mp4"><div class="asset-frame"><img src="assets/figs/clips/asset-articulated.jpg" alt="" loading="lazy"></div><button type="button" aria-label="Show top-right interaction"></button></div>
+<div class="asset-card" data-position="away" data-view="3" data-src="assets/video/clips/asset-deformable.mp4"><div class="asset-frame"><img src="assets/figs/clips/asset-deformable.jpg" alt="" loading="lazy"></div><button type="button" aria-label="Show bottom-left interaction"></button></div>
+<div class="asset-card" data-position="previous" data-view="4" data-src="assets/video/clips/asset-rigid.mp4"><div class="asset-frame"><img src="assets/figs/clips/asset-rigid.jpg" alt="" loading="lazy"></div><button type="button" aria-label="Show bottom-right interaction"></button></div>
+</div>
+      <div class="asset-dots" aria-label="Choose a demonstration"><button type="button" aria-label="Show interactive asset overview" aria-pressed="true"></button><button type="button" aria-label="Show top-left interaction" aria-pressed="false"></button><button type="button" aria-label="Show top-right interaction" aria-pressed="false"></button><button type="button" aria-label="Show bottom-left interaction" aria-pressed="false"></button><button type="button" aria-label="Show bottom-right interaction" aria-pressed="false"></button></div>
+      <ul class="kinds" aria-label="Interaction types"><li>Rigid</li><li>Articulated</li><li>Deformable</li><li>Granular</li><li>Liquid</li></ul>
+    </article>
+
+    <article class="step stack" id="m3">
+      <div class="step-text reveal">
+        <h3 class="h3"><span class="n">03</span>Two Humanoids</h3>
+      </div>
+      <div class="robots">
+        <article class="robot reveal">
+          <div class="media r-16x9"><video class="loop" muted loop playsinline preload="none" data-poster="assets/figs/clips/g1.jpg" data-src="assets/video/clips/g1.mp4" aria-label="Unitree G1 in a reconstructed room"></video></div>
+          <div class="robot-body">
+            <div>
+              <h4>Unitree G1</h4>
+              <p>Inspire hands</p>
+            </div>
+            <div class="robot-spec"><b>6</b><span>DoF per hand</span></div>
+          </div>
+        </article>
+        <article class="robot reveal">
+          <div class="media r-16x9"><video class="loop" muted loop playsinline preload="none" data-poster="assets/figs/clips/h2.jpg" data-src="assets/video/clips/h2.mp4" aria-label="Unitree H2 with Sharpa Wave hands on dexterous tasks"></video></div>
+          <div class="robot-body">
+            <div>
+              <h4>Unitree H2</h4>
+              <p>Sharpa Wave hands</p>
+            </div>
+            <div class="robot-spec"><b>22</b><span>DoF per hand</span></div>
+          </div>
+        </article>
+      </div>
+    </article>
+
+    <article class="step stack" id="m4">
+      <div class="step-text reveal">
+        <h3 class="h3"><span class="n">04</span>Agentic Data Engine</h3>
+        <p>A coding agent builds demonstrations stage by stage.</p>
+      </div>
+      <div class="engine reveal">
+        <ol class="flow">
+          <li class="flow-step">
+            <span class="k">1</span>
+            <h4>Skill Planning</h4>
+            <p>Split the task into stages</p>
+          </li>
+          <li class="flow-step">
+            <span class="k">2</span>
+            <h4>Execution and Verification</h4>
+            <p>Each stage checked in physics</p>
+          </li>
+          <li class="flow-step">
+            <span class="k">3</span>
+            <h4>Refinement</h4>
+            <p>Repair the failed stage</p>
+          </li>
+          <li class="flow-step">
+            <span class="k">4</span>
+            <h4>Collection</h4>
+            <p>Randomized parallel rollouts</p>
+          </li>
+        </ol>
+        <div class="library">
+          <strong>Shared Skill Library</strong>
+          <span>Parameterized skills</span><span>Repair records</span><span>Screening criteria</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ============ Benchmark ============ -->
+<section class="section" id="inside">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Benchmark</h2>
+    </div>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="50">50</span></div>
+          <div class="stat-label">Real scenes</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">1<span class="u">K</span></div>
+          <div class="stat-label">Interactive assets</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num"><span data-count="100">100</span></div>
+          <div class="stat-label">Tasks</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Humanoids</div>
+        </div>
+      </div>
+
+    <h3 class="h3 sub-head" id="tasks">Task Groups</h3>
+    <hw-task-gallery></hw-task-gallery>
+    <script defer src="assets/js/task-gallery.js?v=2"></script>
+  </div>
+</section>
+
+
+<!-- ============ Citation ============ -->
+<section class="section" id="citation">
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2">Citation</h2>
+    </div>
+    <div class="bib reveal">
+      <button class="bib-copy" type="button" aria-live="polite">Copy</button>
+      <pre id="bibtex" tabindex="0" aria-label="BibTeX entry"><code>@article{humanoidworld,
+  title={{Humanoid World}: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World},
+  author={Kuangji Zuo and Jiaqi Bai and Zhuoyuan Yu and Wenqi Liang and Chuhao Zhou and Bofan Lyu and Hengyu Dai and Junpeng Zhang and Tong Li and Yiyan He and Zhiqin Zhang and Fengrui Huang and Wenrui Hu and Daoyuan Zhu and Yuhang Zhang and Yuman Gao and Jindou Jia and Jiahua Dong and Jianfei Yang},
+  journal={arXiv preprint arXiv:2612.11498},
+  year={2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot-top">
+      <a class="brand nav-wordmark" href="#top" aria-label="Humanoid World, back to top">
+      <svg class="letter-h" viewBox="67 18 141 148" aria-hidden="true"><defs><filter id="foot-ink" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.7 0 0 0 1.7"/></filter></defs><image href="assets/logos/humanoid-world.png" width="1398" height="194" filter="url(#foot-ink)"/></svg><span>umanoid World</span>
+    </a>
+      <ul class="foot-logos" aria-label="Affiliations">
+        <li class="af-mars">
+          <img class="on-light" src="assets/logos/marslab.png" alt="MARS Lab" width="407" height="140" loading="lazy">
+          <img class="on-dark" src="assets/logos/marslab_white.png" alt="MARS Lab" width="407" height="140" loading="lazy">
+        </li>
+        <li class="af-ntu"><img src="assets/logos/ntu.png" alt="Nanyang Technological University, Singapore" width="1119" height="96" loading="lazy"></li>
+        <li class="af-sharpa">
+          <img class="on-light" src="assets/logos/sharpa.svg" alt="Sharpa" width="121" height="24" loading="lazy">
+          <img class="on-dark" src="assets/logos/sharpa_white.svg" alt="Sharpa" width="121" height="24" loading="lazy">
+        </li>
+        <li class="af-eaic">
+          <img class="on-light" src="assets/logos/eaic.png" alt="Embodied AI Centre Singapore" width="558" height="240" loading="lazy">
+          <img class="on-dark" src="assets/logos/eaic_white.png" alt="Embodied AI Centre Singapore" width="558" height="240" loading="lazy">
+        </li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Humanoid World</span>
+      <a class="to-top" href="#top">Top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom" hidden>
+  <button class="zoom-close icon-btn" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/asset-showcase.js"></script>
+<script src="assets/js/paper-cover.js"></script>
+</body>
+</html>
