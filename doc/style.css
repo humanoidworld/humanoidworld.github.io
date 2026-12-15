@@ -162,7 +162,7 @@ td a:hover{text-decoration:underline}
 .numeric td:not(:first-child){font:450 13.5px/1.45 var(--mono)}
 .numeric td.best{background:color-mix(in srgb,var(--active) 64%,var(--paper))}
 .numeric td.best strong{font-weight:635}
-[data-page=policy] .table:first-of-type table{table-layout:fixed}
+
 [data-page=policy] .robots+h2+.pan-hint+.table tr:last-child td,.average td{background:var(--surface);color:var(--ink);font-weight:625}
 [data-page=policy] .robots+h2+.pan-hint+.table tr:last-child td:not(:first-child){color:var(--link)}
 tbody tr:hover td{background:var(--soft)}
@@ -602,3 +602,45 @@ article .camera-preview a{display:grid;place-items:center;color:white;text-decor
 article .camera-preview a:is(:hover,:focus-visible){background:#0d112444;outline:3px solid var(--highlight);outline-offset:-3px}
 article .camera-preview a span{display:grid;place-items:center;border-radius:50%;background:#0d1837bb;width:2.5em;height:2.5em;font-size:clamp(14px,2vw,19px);border:1px solid #ffffff90}
 article .camera-preview a:is(:hover,:focus-visible) span{background:#31789e}
+
+
+/* Size documentation tables against the reading column, including when the sidebar is open. */
+@media screen {
+
+ article .table table:not(.numeric) :is(td,th){
+   line-height:1.5;vertical-align:top;text-wrap:pretty;overflow-wrap:normal;word-break:normal
+ }
+ article .table table thead th,article .table table tbody :is(td,th):first-child{text-wrap:balance}
+ main[data-page] article .table table :is(td,th) code{
+   white-space:normal;word-break:normal;overflow-wrap:normal;text-wrap:pretty
+ }
+ article .table table[data-columns] :is(td,th):first-child{min-width:8em}
+ article .table table[data-columns="2"] :is(td,th):first-child{width:28%}
+ article .table table[data-columns="3"] :is(td,th):nth-child(2){min-width:9em}
+ main[data-page=config] article .table table[data-columns="4"] :is(th,td):first-child{width:23%}
+ main[data-page=config] article .table table[data-columns="4"] :is(th,td):last-child{white-space:nowrap;text-align:right}
+ main[data-page] article .table table[data-columns="4"]:not(.stacked) :is(th,td){
+   font-size:15px;padding-inline:10px;text-wrap:balance
+ }
+ main[data-page] article .table table[data-columns="4"]:not(.stacked) td code{text-wrap:pretty}
+ article .table table:not(.numeric) td:last-child{text-wrap:pretty}
+ article .table .stacked tbody td:first-child{text-wrap:pretty}
+ article .trial-breakdown table thead th:nth-child(1){width:25%}
+ article .trial-breakdown table thead th:nth-child(2){width:41%}
+ article .table .numeric :is(th,td){white-space:nowrap;max-width:none}
+
+ main[data-page] article .table table.stacked[data-columns]{display:block;min-width:0}
+ article .table table.stacked thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ article .table table.stacked tbody{display:block}
+ article .table table.stacked tr{display:grid;gap:6px;padding:13px 16px}
+ article .table table.stacked tr+tr{border-top:1px solid var(--sub)}
+ main[data-page] article .table table.stacked[data-columns] tr td:nth-child(n){
+   display:block;width:auto;min-width:0;white-space:normal;text-align:left;
+   padding:0;border:0;background:transparent;overflow-wrap:break-word
+ }
+ article .table table.stacked td:first-child{font-weight:625}
+ article .table table.stacked:not([data-columns="2"]) td+td::before{
+   content:attr(data-label);display:block;font-size:.85em;font-weight:550;color:var(--dim)
+ }
+ main[data-page] article .table table.stacked td :is(code,a){overflow-wrap:break-word}
+}

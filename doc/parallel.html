@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parallel Environments | Humanoid World Wiki</title>
-<meta name="description" content="Parallel Environments · Humanoid World documentation for Unitree G1."><link rel="icon" href="media/favicon.png"><link rel="stylesheet" href="topbar.css"><link rel="stylesheet" href="style.css?v=da7d8cf953"><script>try{if(localStorage.getItem("hw-theme-v2")==="dark")document.documentElement.classList.add("dark")}catch{}</script></head>
+<meta name="description" content="Parallel Environments · Humanoid World documentation for Unitree G1."><link rel="icon" href="media/favicon.png"><link rel="stylesheet" href="topbar.css"><link rel="stylesheet" href="style.css?v=d85d4ee1fb"><script>try{if(localStorage.getItem("hw-theme-v2")==="dark")document.documentElement.classList.add("dark")}catch{}</script></head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
@@ -24,4 +24,4 @@
 bash scripts/g1.sh --task a12 --policy ACT/a12_step5000 --gpus 0,1 --server-gpu 0 --workers 2 --results results/parcel-parallel</pre></div><div class="table"><table class=""><thead><tr><th scope="col">Option</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>--workers 2</td><td>Allow two episodes to run at once.</td></tr><tr><td>--gpus 0,1</td><td>Select the GPUs available to the workers.</td></tr><tr><td>--server-gpu 0</td><td>Place policy inference on GPU 0.</td></tr></tbody></table></div><h2>Check throughput</h2><p>Compare elapsed time for the same completed case set. The first run may include TensorRT engine compilation. Reduce concurrency if workers exceed GPU memory or rendering times out. Use <code>--workers 1</code> to isolate startup issues.</p><p>See <a href="https://github.com/zuo-kuangji/Humanoid_benchmark/blob/release/g1/evaluation/README.md" target="_blank" rel="noopener">Parallel evaluation</a> for worker and reporting options.</p></article><footer><a href="randomization.html"><small>← Previous</small>Generalization Evaluation</a><a class="next" href="bread-into-microwave.html"><small>Next →</small>Bread into Microwave</a></footer></main><aside aria-label="On this page"></aside></div>
 <dialog id="finder"><div class="query"><input autocomplete="off" type="search" id="query" aria-label="Search documentation" placeholder="Search documentation and tasks"><button id="dismiss">Esc</button></div><div id="matches"></div></dialog>
 <dialog id="zoom"><button aria-label="Close figure">×</button><img alt=""></dialog>
-<script src="wiki.js?v=224ad1d72d"></script></body></html>
+<script src="wiki.js?v=dd395ee379"></script></body></html>

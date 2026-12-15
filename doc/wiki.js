@@ -767,6 +767,11 @@ window.addEventListener('scroll',highlight,{passive:true})
 const tableFit=new ResizeObserver(entries=>{
  for(const {target:box} of entries){
   if(!box.isConnected)continue
+  const table=box.querySelector('table[data-columns]')
+  if(table){
+   const minimum={2:470,3:610,4:690}[table.dataset.columns]
+   table.classList.toggle('stacked',box.clientWidth<minimum)
+  }
   const firstRow=box.querySelector('.numeric tbody tr:has(.measure)')
   if(firstRow){
    const widths=Array.from(firstRow.cells).slice(1).map(cell=>cell.clientWidth-20)
@@ -782,6 +787,14 @@ const tableFit=new ResizeObserver(entries=>{
 function finishTables(){
  tableFit.disconnect()
  for(const box of all('article .table')){
+   const table=box.querySelector('table:not(.numeric)')
+   if(table?.tHead && !box.closest('.trial-breakdown')){
+     const labels=Array.from(table.tHead.rows[0].cells,cell=>cell.textContent.trim())
+     table.dataset.columns=labels.length
+     for(const row of table.tBodies[0].rows){
+       for(const cell of row.cells) cell.dataset.label=labels[cell.cellIndex]
+     }
+   }
    let hint=document.createElement('div')
    hint.className='pan-hint'
    hint.hidden=true
