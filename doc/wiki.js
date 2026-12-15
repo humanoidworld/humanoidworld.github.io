@@ -119,6 +119,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const file=id=>id==='home'?'index.html':id+'.html'
 function wikiURL(target){
  const [id,section]=target.split('/')
+ if(section==='generalization-parameters')return file(id)+'#'+section
  return file(id)+(section?'#heading-'+section:'')
 }
 const link=(s,t)=>'<a href="'+wikiURL(s)+'">'+t+'</a>',ext=(url,t)=>'<a href="'+url+'" target="_blank" rel="noopener">'+t+'</a>'
@@ -307,7 +308,11 @@ h('Test conditions')+table(['Category','Parameters','Example'],[
 ['C · Geometry','Object dimensions and scale','Resize the object while retaining its task role.'],
 ['D · Robot state','Initial joint positions','Change the starting arm posture before the first action.'],
 ['E · Room','Scanned environment','Replace the room around the task setup. Cross-Room Bottle Retrieval has no E cases.']])+
-h('Head and chest views')+fig('g1-b7-green','Green Garment Collection · standard and A–E cases')+fig('g1-c6','Cross-Room Bottle Retrieval · standard and A–D cases. In B, the robot starts 35.34 cm farther along the positive X axis.')+
+h('Parameters by task')+p('Choose a task to see the actual variables and settings for each test. A range gives the sampling bounds. Named poses and room IDs refer to fixed cases. A row can describe one alternative within a category.')+
+table(['Task','Layout change','Geometry change'],tasks.map(t=>{
+ const rows=suiteDetails[t.id]
+ return [link(t.id+'/generalization-parameters',t.title),rows[1].map(v=>esc(v[0])).join(' · '),rows[2].map(v=>esc(v[0])+' · '+esc(v[2])).join('<br>')]
+}))+h('Head and chest views')+fig('g1-b7-green','Green Garment Collection · standard and A–E cases')+fig('g1-c6','Cross-Room Bottle Retrieval · standard and A–D cases. In B, the robot starts 35.34 cm farther along the positive X axis.')+
 h('Fixed case lists')+table(['Task',...splits,'Total'],tasks.map(t=>[entry(t),...splits.map(k=>t.counts[k]||'—'),Object.values(t.counts).reduce((a,b)=>a+b,0)]))+
 p('Validate the case IDs without running a policy. Choose a new output filename for each export.')+code('.venv_sim/bin/python -B scripts/g1_cases.py --json g1-cases.json')+
 p('To run the parcel policy on spatial layout cases only, select category B.')+code('bash scripts/g1.sh --task a12 --policy ACT/a12_step5000 --category B --results results/parcel-layout'))
@@ -355,7 +360,7 @@ const floorVisual=objects=>[
  ['Color balance','Shift the relative gains of the color channels.','Cool, warm or green tint'],
  ['Exposure','Increase exposure to wash out bright areas.','+2 EV'],
  ['Noise and blur','Degrade the camera images at the policy input resolution.','Noise σ = 10/255 · blur σ = 1 px at 224 px'],
- ['Camera pitch','Tilt the head and chest cameras up or down.','±12°']
+ ['Camera pitch','Tilt the head and chest mounts together.','+12° or −12°']
 ]
 const armStarts=[
  ['Shoulder pitch','Offset each arm from its starting angle.','−0.70 to +0.20 rad'],
@@ -371,8 +376,20 @@ const walkingStarts=(large=false)=>[
  ['Combined pose','Offset right shoulder pitch, left shoulder roll and right elbow together, in that order.',large?'−35°, +25°, −45°':'−20°, +15°, −30°']
 ]
 const scaled=(name,method)=>[[name,method,'0.85× or 1.15× the original size']]
-const transfer=(method)=>[['Room',method,'Held-out room layouts']]
-const deskTransfer=transfer('Move the robot, table and task objects together. Keep the camera mounts and the relative poses unchanged.')
+const environments={
+ 2:'Multi-room residence',4:'085 · Residential interior',5:'089 · Residential interior',6:'081 · Furnished home',
+ 7:'082 · Furnished home',8:'086 · Furnished home',9:'087 · Residential interior',10:'080 · Residential interior',
+ 11:'002 · Industrial equipment room',12:'003 · Open-plan office',13:'008 · Office break area',14:'047 · Fresh produce market',
+ 15:'041 · Multi-level commercial space',16:'040 · Sofa showroom',17:'075 · Communal laundry',18:'067 · Restaurant dining room',
+ 19:'058 · Hotel guest room',20:'051 · Tiered screening room',21:'029 · Reception and service area',24:'044 · Hair salon',25:'024 · Building materials showroom and storage'
+}
+const transfer=(method,ids)=>[['Room',method,ids.map(i=>environments[i]||i).join(' / ')]]
+const homeSet=[11,12,'079 · Residential interior',10,4]
+const binSet=[4,6,10,11,13,15,16,21,24,25]
+const rackSet=[10,11,12,25,20]
+const trayRooms=['EAI kitchen',10,7,8,16]
+
+
 const microwaveLayout=rice=>[
  ['Robot position','Move the starting point sideways or farther from the desk.',rice?'Sideways 25–40 cm · back 25–50 cm':'Sideways or back 25–40 cm'],
  ['Robot heading','Turn the robot left or right before it approaches the desk.','25–40° in either direction'],
@@ -384,12 +401,12 @@ const doorStarts=[
  ['Elbow','Offset the right elbow while keeping the shoulder fixed.','±5°'],
  ['Combined pose','Change both right arm joints at the same time.','Shoulder pitch −3° · elbow +3°']
 ]
-const kitchenRooms=transfer('Align the new room with the kitchen fixture. Keep the robot and fixture in their original positions.',[4,6,13,16,24])
+const kitchenRooms=transfer('Keep the robot and target fixture fixed. Align a wall 3.5 cm behind the fixture and clear its working area.',[4,6,13,16,24])
 const dimLight=['Lighting','Dim the scene and lower camera exposure.','Intensity 0.12× · 6500 K · −2 EV']
 const coolLight=['Color temperature','Shift the scene toward blue at the original light intensity.','14,000 K']
 const brightLight=['Exposure','Increase camera exposure under neutral lighting.','+2 EV · 6500 K']
 const kitchenVisual=(fridge)=>[
- ['Reference','Keep the original lighting, material and camera pose.','Unmodified kitchen'],
+ ['Reference','Keep the original lighting, material and camera pose.','Standard kitchen · no image effects'],
  dimLight,coolLight,
  ['Distractors',fridge?'Place additional objects near the refrigerator.':'Open adjacent doors while leaving the target door in its starting pose.',fridge?'Kettle and food container':'Left and right neighbors'],
  ['Surface finish',fridge?'Replace the refrigerator material.':'Replace the cabinet door material.',fridge?'Brushed silver or dark gray metal':'Wood or gray'],
@@ -400,7 +417,7 @@ const kitchenVisual=(fridge)=>[
 ]
 const woodVisual=chair=>[dimLight,
  ['Distractors',chair?'Place fixed objects around the chair.':'Place fixed objects along the edge of the destination table.',chair?'Basket, box, bottles, brick and cube':'Wooden cube and brick'],
- ['Floor texture','Change the floor finish while preserving friction and geometry.','Wood grain'],
+ ['Floor texture','Change the visible finish while keeping the physical surface fixed.','Wood grain · unchanged friction and geometry'],
  coolLight,brightLight]
 const cartonTests=(parcel)=>[
  parcel?[
@@ -410,21 +427,24 @@ const cartonTests=(parcel)=>[
   ['Color balance','Shift the image toward blue.','RGB gains (0.72, 0.92, 1.28)'],
   ['Exposure','Brighten the camera image.','+2 EV'], ...cameraEffects.slice(1)
  ]:[
-  ['Lighting','Change how the work area is lit.','Scene lighting preset'],
-  ['Distractors','Add objects near the carton without changing the target.','Cluttered background'],
-  ['Floor texture','Replace the visible floor surface.','Alternate floor material'],
-  ['Color balance','Tint the camera views.','Channel gains'],
-  ['Exposure','Brighten the images.','Overexposed highlights'],
-  ['Noise and blur','Degrade image detail before inference.','Sensor noise and image blur'],
-  ['Camera pitch','Tilt the cameras relative to the torso.','Alternate viewing angle']
+  ['Lighting','Dim the dome and apply a warm tint to the background.','Dome intensity 110 · RGB gains (0.55, 0.50, 0.45)'],
+  ['Distractor','Add a spare carton on the floor at (0.70, −1.49) m.','Scale 1.95× · yaw 5°'],
+  ['Floor texture','Cover the work area with a wood overlay.','4.86 × 5.30 m · repeat 1.48 m · roughness 0.63'],
+  ['Color balance','Apply separate gains to the red, green and blue channels.','RGB (0.72, 0.92, 1.28)'],
+  ...cameraEffects
  ],
- [['Starting layout',parcel?'Resample the approach to the doorway.':'Resample the approach to the shelf.','Held-out poses within the training range']],
- [['Carton size',parcel?'Carry a different carton through the same opening.':'Replace the carton on the shelf.',parcel?'0.90× or 1.10×':'Smaller or larger carton model']],
  parcel?[
-  ['Shoulder','Offset pitch, roll and yaw on one side. Values are rounded in radians.','Left (−0.11, +0.36, −0.44) · right (−0.10, −0.36, +0.44)'],
+  ['Robot start','Draw a new approach within the original training bounds.','x and y ±30 cm · yaw ±20°']
+ ]:[
+  ['Robot start','Sample a new approach to the shelf within the training bounds.','x and y ±30 cm · yaw ±20°'],
+  ['Carton position','Move the carton within the cubby without turning it.','x and y ±6 cm · yaw fixed']
+ ],
+ scaled('Carton size',parcel?'Scale the carried parcel while keeping the doorway fixed.':'Scale the shelf carton uniformly, including the collision asset.'),
+ parcel?[
+  ['Shoulder','Offset pitch, roll and yaw on one side.','Left (−0.11, +0.36, −0.44) rad · right (−0.10, −0.36, +0.44) rad'],
   ['Elbow and wrist','Offset elbow angle, then wrist roll, pitch and yaw on the same side.','Left (−0.02, −0.29, −0.46, −0.09) rad · right (−0.02, +0.28, −0.46, +0.08) rad'],
-  ['Starting pose','Add an extra shoulder roll offset before carrying.','Left +0.04 rad · right −0.04 rad']
- ]:[['Arm posture','Change the starting pose of one arm at a time.','Left arm or right arm']],
+  ['Starting pose','Apply an additional roll offset to the selected shoulder before switching to the carry posture.','Left +0.04 rad or right −0.04 rad']
+ ]:[['Arm posture','Restore the arm configuration and simulator state saved together for each case.','D-001 · left shoulder roll 0.41 rad. D-002 · right-arm start.']],
  transfer(parcel?'Recreate the route through an open doorway in a different room.':'Move the shelf and carton to a different room.',parcel?[2,5,7,8,10]:[5,7,8,9,10])
 ]
 const baseShift=['Robot position','Shift the starting point along x or y.','15–25 cm in either direction']
@@ -441,7 +461,7 @@ const suiteDetails={
  'bread-into-microwave':[floorVisual('Props behind the bread'),microwaveLayout(false),scaled('Bread size','Resize the bread uniformly before grasping.'),walkingStarts(),transfer('Move the desk, bread and open microwave together. Keep the approach unchanged.',[2,11,12,14,20])],
  'rice-ball-into-microwave':[floorVisual('Props behind the rice ball'),microwaveLayout(true),[
   ['Rice ball height','Stretch the rice ball vertically.','1.5× height'],
-  ['Rice ball footprint','Widen and deepen the rice ball together.','1.3× width and depth']],walkingStarts(),transfer('Recreate the desk setup in a new room. Keep the rice ball and microwave in the same relative positions.')],
+  ['Rice ball footprint','Widen and deepen the rice ball together.','1.3× width and depth']],walkingStarts(),transfer('Move the desk, microwave and rice ball together.',[2,11,12,14,20])],
  'shelf-box-retrieval':cartonTests(false),
  'parcel-carrying-through-doorway':cartonTests(true),
  'fridge-opening':[kitchenVisual(true),[baseShift,baseTurn,
@@ -453,31 +473,101 @@ const suiteDetails={
   ['Door angle','Open the target door farther or bring it closer to the frame before the robot moves.','10–20° above or below the starting angle']],
   [['Door width','Widen the right door and narrow the left door together.','Right 1.10× · left 0.90×'],['Door height','Shorten only the right door.','0.90× height']],doorStarts,kitchenRooms],
  'basket-transport':[woodVisual(false),
-  [['Starting layout','Vary both starting positions before the grasp.','Basket offset up to 10 cm']],
+  [['Basket position','Move the basket around the table center at (−2.50, −4.25) m. Boundary cases place it on a single axis.','Interior ±4.5 cm per axis · boundary ±10 cm'],
+   ['Robot position','Sample the base position independently of the basket.','x −2.47 to −2.23 m · y −3.62 to −3.38 m']],
   [['Basket size','Scale the basket uniformly.','0.60×, 0.80×, 0.90×, 1.10×, 1.20×, 1.30× or 1.40×']],
-  [['Arm posture','Start the reach from a different arm configuration.','Arm joint presets'],['Finger posture','Vary the initial hand shape.','Finger joint presets']],
-  transfer('Recreate the pickup and delivery tables in a different room. Keep the basket on the pickup table.')],
+  [
+ [
+  "Shoulder pitch",
+  "Raise or lower the arm before reaching.",
+  "Left −0.77 to 0.00 rad / Right −0.74 to 0.08 rad"
+ ],
+ [
+  "Shoulder roll",
+  "Set the outward angle of the arm.",
+  "Left 0.35 to 1.23 rad / Right −1.17 to −0.36 rad"
+ ],
+ [
+  "Shoulder yaw",
+  "Rotate the upper arm about its long axis.",
+  "Left −0.58 to −0.28 rad / Right 0.25 to 0.55 rad"
+ ],
+ [
+  "Elbow",
+  "Set the elbow bend.",
+  "Left 0.02 to 0.92 rad / Right 0.19 to 1.04 rad"
+ ],
+ [
+  "Wrist roll",
+  "Rotate the wrist about the forearm.",
+  "Left −0.06 to 0.00 rad / Right −0.27 to −0.21 rad"
+ ],
+ [
+  "Wrist pitch",
+  "Tilt the hand up or down.",
+  "Left −0.11 to −0.03 rad / Right 0.11 to 0.23 rad"
+ ],
+ [
+  "Wrist yaw",
+  "Turn the hand sideways.",
+  "Left 0.01 to 0.05 rad / Right −0.16 to −0.09 rad"
+ ],
+ [
+  "Hand opening",
+  "Change the initial finger configuration on one hand at a time. The values follow the six controller channels.",
+  "1 · 0.761 to 0.861 / 2 · 0.786 to 0.868 / 3 · 0.760 to 0.896 / 4 · 0.804 to 0.898 / 5 · 0.770 to 0.899 / 6 · fixed at 1.00"
+ ]
+],
+  transfer('Recreate the pickup and delivery tables with the basket on the pickup table.',homeSet)],
  'chair-positioning':[woodVisual(true),[
   ['Robot position','Move the robot relative to the table.','x and y ±50 cm'],
   ['Chair position','Shift the chair as the robot start changes.','x ±50 cm · y ±20 cm']],
   [['Chair size','Resize the chair and lower its seat.','Scale 0.90–1.04× · seat 4–11 cm lower']],
-  [['Arm posture','Change the starting pose of both arms.','Finger angles fixed at their reference values']],
-  transfer('Move the chair and table together while preserving the space between them.')],
- 'trolley-pushing':[
-  [['Lighting','Move the main light and change its brightness and color temperature.','Main light 1.8–3.5× · 2700–12,000 K'],
-   ['Distractors','Add visible objects without adding collisions.','Outside the pushing lane'],
-   ['Floor texture','Overlay a new texture along the route.','Material and texture repeat distance'],
-   ['Color balance','Change RGB channel gains before inference.','Beyond the ±10% training range'],...cameraEffects],
-  [['Starting layout','Shift the robot and trolley from their reference positions.','Up to 0.5 m each']],
-  scaled('Trolley size','Scale the trolley about the center of the deck.'),
-  [['Arm posture','Change the starting arm configuration before reaching for the trolley.','Preset arm joint angles']],
-  transfer('Keep the pushing route and trolley placement fixed relative to the robot. Change the surrounding room.')],
+  [
+ [
+  "Shoulder pitch",
+  "Raise or lower the arm before reaching.",
+  "Left −0.77 to 0.00 rad / Right −0.74 to 0.08 rad"
+ ],
+ [
+  "Shoulder roll",
+  "Set the outward angle of the arm.",
+  "Left 0.35 to 1.23 rad / Right −1.17 to −0.36 rad"
+ ],
+ [
+  "Shoulder yaw",
+  "Rotate the upper arm about its long axis.",
+  "Left −0.58 to −0.28 rad / Right 0.25 to 0.55 rad"
+ ],
+ [
+  "Elbow",
+  "Set the elbow bend.",
+  "Left 0.02 to 0.92 rad / Right 0.19 to 1.04 rad"
+ ],
+ [
+  "Wrist roll",
+  "Rotate the wrist about the forearm.",
+  "Left −0.06 to 0.00 rad / Right −0.27 to −0.21 rad"
+ ],
+ [
+  "Wrist pitch",
+  "Tilt the hand up or down.",
+  "Left −0.11 to −0.03 rad / Right 0.11 to 0.23 rad"
+ ],
+ [
+  "Wrist yaw",
+  "Turn the hand sideways.",
+  "Left 0.01 to 0.05 rad / Right −0.16 to −0.09 rad"
+ ]
+],
+  transfer('Move the chair and table together and sample the robot start within the new room.',homeSet)],
+
  'garment-collection':[
   floorVisual('Furniture beside the walking path'),[
-   ['Robot pose','Move the robot and rotate its starting heading.','1 m translation · ±45° yaw'],
-   ['Stand and hamper','Translate the pair without changing their separation.','0.5 m along or away from the wall']],
+   ['Robot pose','Move backward, left, right or diagonally backward and turn the robot.','1 m translation · yaw +45° or −45°'],
+   ['Stand and hamper','Translate the pair without changing their separation.','50 cm toward the bed or 50 cm away from the wall']],
   [['Garment size','Scale the garment about the hook.','0.5× or 1.5×']],walkingStarts(true),
-  transfer('Place the stand and hamper in a new room. Keep their positions relative to the robot.')],
+  transfer('Replace the surrounding room and retain the stand, hamper and side table.',binSet)],
  'microwave-knob-turning':[
   floorVisual('Objects beside or behind the microwave'),[
    ['Robot position','Shift the starting point relative to the worktop.','Sideways 15–25 cm · back 15–30 cm'],
@@ -486,26 +576,26 @@ const suiteDetails={
   transfer('Recreate the worktop and microwave in another room. Preserve the approach to the knob.',[16,2,4,24,18])],
  'umbrella-stand-insertion':[
   floorVisual('Totes or a parcel outside the walking path'),[
-   ['Robot position','Shift the start of the approach.','25–40 cm'],
+   ['Robot position','Move the robot to either side or backward into the entrance.','x ±25–40 cm or y +25–40 cm'],
    ['Robot heading','Turn the robot left or right.','25–35°'],
-   ['Stand position','Move the stand on the floor.','Forward 13–20 cm · sideways 12–20 cm']],
-  [['Stand height','Raise the rim by making the stand taller.','1.20× height'],
+   ['Stand position','Move the stand forward or to the right, away from the cabinet.','−x 13–20 cm or −y 12–20 cm']],
+  [['Stand height','Raise the rim by making the stand taller.','1.20× height · rim at 60 cm'],
    ['Opening diameter','Narrow the opening for insertion.','0.85× diameter']],walkingStarts(),
-  transfer('Move the starting pose and umbrella stand together. Keep the umbrella in the right hand.',[19,24,2,21,5])],
+  transfer('Keep the umbrella in the right hand. Place the approach and stand on clear floor in each room.',[19,24,2,21,5])],
  'pedal-bin-disposal':[
   floorVisual('Furniture beside the walking path'),[
    ['Robot pose','Shift the starting point and turn the robot.','1 m translation · ±30° yaw'],
    ['Bin position','Slide the bin along the wall.','±50 cm'],
-   ['Canister position','Move the canister on the trolley along one axis.','x 20–22 cm · y 9–11 cm'],
-   ['Trolley position','Shift the trolley along either x or y.','+26 cm or −18 cm']],
+   ['Canister position','Move the canister on the trolley along one axis.','x +20 or +22 cm · y +9 or +11 cm'],
+   ['Trolley position','Move along one axis at a time.','x or y +26 cm or −18 cm']],
   [['Canister height','Stretch the canister vertically.','1.5× height'],
    ['Canister diameter','Widen the canister.','1.3× diameter']],walkingStarts(),
-  transfer('Place the trolley and bin in a different room without changing the route between them.')],
+  transfer('Replace the room around the trolley and bin while preserving the approach.',binSet)],
 }
 function variationTable(rows){
  const head=['Parameter','How it changes','Setting or range']
  const body=rows.map((items,i)=>'<tbody data-axis="'+'ABCDE'[i]+'"><tr class="axis"><th colspan="3" scope="rowgroup"><span>'+'ABCDE'[i]+'</span>'+variation[i]+'</th></tr>'+
-  items.map(([param,method,setting])=>'<tr><th scope="row">'+esc(param)+'</th><td>'+esc(method)+'</td><td>'+esc(setting)+'</td></tr>').join('')+'</tbody>').join('')
+  items.map(([param,method,setting])=>'<tr><th scope="row">'+esc(param)+'</th><td>'+esc(method)+'</td><td>'+esc(setting).replaceAll(' / ','<br>')+'</td></tr>').join('')+'</tbody>').join('')
  return '<div class="trial-breakdown"><div class="table"><table aria-label="Generalization parameters"><thead><tr>'+head.map(label=>'<th scope="col">'+label+'</th>').join('')+'</tr></thead>'+body+'</table></div></div>'
 }
 
@@ -517,34 +607,70 @@ suiteDetails['cross-room-bottle-retrieval']=[floorVisual('Furniture along the ro
  ['Door angle','Change the initial opening from 12°.','4–7° or 18–28°']],scaled('Bottle size','Scale the bottle uniformly while keeping its mass fixed.'),walkingStarts()]
 suiteDetails['garment-unhanging']=[floorVisual('Objects near the laundry rack'),[
  ['Robot position','Shift forward, backward or right.','25–45 cm'],['Robot heading','Rotate from the nominal 165° heading.','±25–40°'],
- ['Rack position','Shift along the window wall or away from it.','20–35 cm'],['Rack orientation','Rotate the rack.','±40–60°']],scaled('Garment size','Scale the hanging garment.'),walkingStarts(),transfer('Change the room around the laundry rack.')]
+ ['Rack position','Shift along the window wall or away from it.','20–35 cm'],['Rack orientation','Rotate the rack.','±40–60°']],scaled('Garment size','Scale the hanging garment.'),walkingStarts(),transfer('Place the rack and robot in each alternate room with the approach clear.',rackSet)]
 suiteDetails['pedal-bin-opening']=[floorVisual('Objects around the bin'),[
  ['Robot position','Move forward, backward or left.','45–75 cm'],['Robot heading','Rotate from the nominal 180° heading.','±25–40°'],
- ['Bin position','Move along the wall or toward the robot.','25–45 cm']],scaled('Bin size','Scale the articulated pedal bin.'),walkingStarts(),transfer('Change the room around the pedal bin.')]
-const fixedSuite=(layout,geometry,room)=>[
- [['Lighting and surfaces','Change illumination, floor texture or the colour of the rendered image.','One appearance factor per case'],
- ['Camera and image effects','Vary pitch, overexpose the image, add blur and noise or add visual distractors.','The physics and success rule stay fixed.']],
- layout,[geometry],[['Arm posture','Change the starting joint angles.','Ten poses, five seeds per pose']],transfer(room)]
+ ['Bin position','Move along the wall or toward the robot.','25–45 cm']],scaled('Bin size','Scale the articulated pedal bin.'),walkingStarts(),transfer('Transfer the bin and robot together, preserving the approach to the pedal.',rackSet)]
+const fixedSuite=(layout,geometry,method,rooms,trolley=false)=>[
+ [['Lighting','Apply a fixed combination of global light intensity, dome gain and color temperature.','Global 0.45–1.60× · dome 0.15–0.60× · 2,700–12,000 K'],
+  ...(trolley?[['Main light','Move and brighten the light above the route.','Gain 1.8–3.5×']]:[]),
+  ['Distractors','Add display-only props in the free regions beside the task.','Large and small props, including bins, totes and furniture'],
+  ['Floor texture','Overlay wood, tile, concrete, carpet, marble or rubber without changing collision geometry.','Natural repeat 1.0–2.5 m or half that distance'],
+  ['Color balance','Apply a fixed RGB triplet to the camera image.','Examples (0.72, 0.92, 1.28) and (1.30, 1.00, 0.80)'],
+  ...cameraEffects],
+ layout,[geometry],[
+  ['Symmetric poses','Start from the default pose or change both shoulder pitches or both elbows together.','Shoulder pitch −25° or +18° · elbow 45°'],
+  ['Arm spread','Change both shoulder rolls in opposite directions.','Left/right out (+18°, −18°) or in (−10°, +10°)'],
+  ['One arm raised','Raise either arm and bend the elbow on that side.','Shoulder pitch −25° · elbow 30°'],
+  ['Asymmetric reach','Set the two shoulders independently. Bend the left elbow to 25°.','Pitch and roll · left (−18°, +12°) · right (+10°, −6°)'],
+  ['Ready pose','Bend both elbows and bring the shoulders forward.','Pitch −12° · roll +8° left and −8° right · elbows 35°']
+ ],transfer(method,rooms)]
+suiteDetails['trolley-pushing']=fixedSuite([
+ ['Robot position','Draw the start from a forward half disk facing the trolley.','Radius 50 cm · yaw ±3°'],
+ ['Trolley position','Move the trolley and turn it around the vertical axis.','x and y ±50 cm · yaw ±2°']],
+ ['Trolley size','Scale the trolley uniformly.','0.85× or 1.15×'],'Recreate the pushing lane in each room.',[11,13,21,20],true)
 suiteDetails['cargo-loading']=fixedSuite([
  ['Carton and trolley','Shift each object across and along the route.','Across ±20 cm · along ±10 cm · yaw ±15°'],
- ['Robot','Move and rotate the start.','±20 cm · yaw ±15°']],
- ['Carton size','Scale the carton and its collision dimensions together.','0.9× or 1.1×'],'Move the robot, carton and trolley together into six alternate rooms.')
-suiteDetails['drawer-closing']=fixedSuite([['Approach','Vary the robot start relative to the cabinet.','Screened layout cases']],
- ['Drawer extension','Change the starting gap from the nominal 150 mm.','100 mm or 220 mm'],'Change the kitchen background while keeping the drawer task.')
+ ['Robot','Move and rotate the start.','x and y ±20 cm · yaw ±15°']],
+ ['Carton size','Scale the carton and its collision dimensions together.','0.90× or 1.10×'],'Move the robot, carton and trolley as a rigid group.',[21,16,24,20,10,4])
+suiteDetails['drawer-closing']=fixedSuite([
+ ['Robot approach','Vary the base position and heading relative to the cabinet.','x and y ±40 cm · yaw ±20°']],
+ ['Drawer extension','Change the initial opening from 150 mm. The cabinet dimensions stay fixed.','100 mm or 220 mm'],'Place the cabinet against a wall in each alternate room.',[10,7,4,8,16])
 suiteDetails['two-cup-serving']=fixedSuite([
- ['Tray','Translate and rotate the tray on the island.','±6 cm · yaw ±25°'],
- ['Robot','Vary the starting pose.','Within 40 cm · yaw ±20°']],
- ['Tray size','Scale the tray, both mug locations and the dimensions used by the checker.','0.9× or 1.1×'],'Transfer the setup to the five room variants specified for the tray task.')
+ ['Tray','Move the tray and both mugs together, then apply individual mug offsets.','x and y ±6 cm · yaw ±25°'],
+ ['Mug positions','Move and rotate each mug relative to its tray position.','x and y ±1 cm · yaw ±30°'],
+ ['Robot approach','Change the base position and heading at the island.','x and y ±40 cm · yaw ±20°']],
+ ['Tray size','Scale the tray, mug locations and dimensions used for scoring together.','0.90× or 1.10×'],'Position the source counter and destination table in each alternate room.',trayRooms)
+
 suiteDetails['table-wiping']=[
- [['Appearance','Change one visual property of the work area.','Lighting, colour, exposure, floor texture or distractors']],
+ [...woodVisual(false).map(row=>row[0]==='Distractors'?['Distractors','Place a cube and brick on the table.','Cube (−2.39, −5.54) m · brick (−1.41, −5.54) m']:row)],
  [['Robot start','Offset the robot in the table plane.','x ±11.39 cm · y ±5.75 cm'],
  ['Tool','Move the cleaning block on the tabletop.','x ±19.48 cm · y ±11.28 cm'],
  ['Stain','Move the stain independently of the block.','x ±22.02 cm · y ±8.91 cm']],
  [['Block size','Scale the wiping tool uniformly.','0.5× to 2×']],
- [['Hand starts','Sample starting positions relative to the near edge.','Lateral 14–32 cm · depth 7.5–18.5 cm']],
- transfer('Move the wiping task to rooms 003, 080, 085, 079 and 002.')]
+ [['Hand position','Sample each hand above the near edge of the table.','Lateral 14–32 cm · depth 7.5–18.5 cm · height 9–17.5 cm'],
+ ['Hand orientation','Change the finger direction and palm roll.','Yaw ±22° · pitch 2–20° · roll magnitude 10–36°']],
+ transfer('Transfer the table, block and stain to a new background.',homeSet)]
 
 
+const suiteFiles={
+ a2:'evaluation/a2/protocol.py',
+ a3:'evaluation/task_suites/a3/generalization_20261123.json',
+ a5_box_trolley:'evaluation/a5_box_trolley/gen_a5.py',
+ a7:'evaluation/task_suites/a7/cases.py',
+ a10_trolley:'evaluation/a10_dr/gen_a10_350.py',
+ a11:'evaluation/task_suites/a11/cases.json',
+ a12:'evaluation/task_suites/parcel/conditions.py',
+ a20_basket:'configs/examples/basket_generalization_300_unique_scene_lock.json',
+ a29_drawer:'evaluation/a29_drawer/gen_a29.py',
+ b5:'configs/examples/b5_policy_evaluation/generalization_20261129.json',
+ b8:'configs/examples/b8_generalization_plan.json',
+ b17_tray:'evaluation/b17_tray/gen_b17.py'
+}
+function suiteReference(t){
+ const file=suiteFiles[t.key]||'evaluation/runners/'+t.key.split('_')[0]+'_generalization.py'
+ return ref(file,file.endsWith('.json')?'Case definitions':'Case generator')
+}
 function taskPage(t){
  const language='<div class="task-language"><strong>Language instruction</strong><p lang="en">'+esc(t.goal)+'</p></div>'
  const demo=clip(t)
@@ -552,8 +678,8 @@ function taskPage(t){
  return language+demo+meta({'Initial state':esc(t.initial),'Embodiment':'Unitree G1 · INSPIRE','Scene':mono(t.scene),'Task specification':taskRef(t),'Training data':dataset(t)})+
  (t.steps.length?h('Task steps')+list(t.steps.map(esc)):'')+h('Success criteria')+p(esc(t.score))+
  h('Evaluation')+p('The '+taskRef(t)+' specification sets a '+t.budget+'-second policy budget. '+(t.models.length?'Additional published checkpoints are available for '+t.models.map(m=>mono(m)).join(', ')+'. ':'')+'See '+link('policy','Policy Interface & Training')+' for model setup.')+
- (details?subhead('Generalization parameters')+variationTable(details):'')+
- p(link('randomization','Fixed case lists')+' · '+link('evaluation','Run an evaluation')+' · '+ref('evaluation/G1_CHECKERS.md','Scoring rules'))
+ (details?'<div id="generalization-parameters" style="scroll-margin-top:90px">'+subhead('Generalization parameters')+(['basket-transport','chair-positioning'].includes(t.id)?p('Category D uses fixed poses. The joint ranges below show the minimum and maximum angles across the saved poses, rounded to two decimal places. Each case restores a complete pose.'):'')+variationTable(details)+'</div>':'')+
+ p(suiteReference(t)+' · '+link('randomization','Fixed case lists')+' · '+link('evaluation','Run an evaluation')+' · '+ref('evaluation/G1_CHECKERS.md','Scoring rules'))
 }
 
 
