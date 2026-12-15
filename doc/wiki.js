@@ -99,7 +99,7 @@ function decorateWiki(id){
   mark('0 0 24 24','<path d="M7.2 3.8h9.6v6.4a4.8 4.8 0 0 1-9.6 0zM7.2 5.8H3.9v1.4a3.6 3.6 0 0 0 3.5 3.6M16.8 5.8h3.3v1.4a3.6 3.6 0 0 1-3.5 3.6M12 15v4.6M8.2 20.2h7.6"/>','cup')
  ]
  const hero=$('.title')
- hero.insertAdjacentHTML('beforeend',wikiPlate(id))
+ if(id!=='home')hero.insertAdjacentHTML('beforeend',wikiPlate(id))
  const task=tasks.some(t=>t.id===id.replace(/^real-/,''))
  if(id==='home')all('.resources > *').forEach((e,i)=>e.insertAdjacentHTML('afterbegin',i?brands[i-1]:icon('date')))
  for(const e of all('article h2')){
@@ -1321,7 +1321,7 @@ function matrix(general){
 }
 function branch(g,level=0){return g.map(v=>v.children?'<details '+(level?'':'open')+'><summary>'+(level?'':glyph(v.name))+'<span>'+v.name+'</span></summary><div>'+branch(v.children,level+1)+'</div></details>':link(v.id,v.label)).join('')}
 function heading(a){
- if(a.id==='home')return '<div class="title"><h1 class="paper"><img src="media/wordmark.png" width="1002" height="120" alt="Humanoid World:"> A Comprehensive Benchmark for Humanoid <span>Loco-Manipulation</span> from Simulation to the Real World</h1></div>'
+ if(a.id==='home')return '<div class="title"><h1 class="paper-heading"><img class="paper-wordmark" src="../assets/logos/humanoid-world.png" width="1398" height="194" alt="Humanoid World:"><span class="paper-subtitle">A Comprehensive Benchmark for Humanoid <span style="white-space:nowrap">Loco-Manipulation</span> from Simulation to the Real World</span></h1></div>'
  const par=groups.find(g=>g.name===a.group),intro=par.children[0]
  if(intro===a)return '<div class="title overview-title"><h1>'+a.title+'</h1></div>'
  const path=['<a href="'+wikiURL('home')+'" aria-label="Home">'+glyph('Home')+'</a>',link(intro.id,par.name)]
