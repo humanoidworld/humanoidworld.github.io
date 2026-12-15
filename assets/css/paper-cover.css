@@ -19,16 +19,15 @@ html[data-theme=dark] { --paper-wave:#0c1318 }
 .cover-copy dl div+div { border-left:1px solid #ffffff42;padding-left:2vw }
 .cover-copy dt { font:650 clamp(30px,3.6vw,80px)/1.05 system-ui,sans-serif }
 .cover-copy dd { margin:4px 0 0;font:500 clamp(10px,.82vw,18px)/1.4 monospace;letter-spacing:.18em;text-transform:uppercase }
-.tide { position:absolute;bottom:-1px;width:100%;height:clamp(28px,6vh,70px);pointer-events:none }
-.tide use { animation:wave-flow 7s cubic-bezier(.55,.5,.45,.5) -2s infinite }
-.tide use:nth-of-type(2){animation-duration:10s}.tide use:nth-of-type(3){animation-duration:13s}.tide use:nth-of-type(4){animation-duration:20s}
-@keyframes wave-flow { from{transform:translateX(-90px)} to{transform:translateX(85px)} }
+.cover-edge { position:absolute;left:0;bottom:-1px;width:100%;height:clamp(20px,3.4vw,60px);fill:var(--paper-wave);pointer-events:none }
 .cover-enter { position:absolute;bottom:8%;left:calc(50% - 21px);display:grid;place-items:center;width:42px;height:42px;border:1px solid #fff8;border-radius:50%;color:white;text-decoration:none;font:25px/1 system-ui;background:#14202966 }
-.paper-open .paper-cover { height:8rem }.paper-open .cover-copy,.paper-open .cover-enter { visibility:hidden }.paper-open .wall-row { animation-play-state:paused }
-.paper-meta { padding:clamp(32px,5vw,80px) 0 34px;text-align:center }
+.paper-open .paper-cover { height:10rem }.paper-open .cover-copy,.paper-open .cover-enter { visibility:hidden }.paper-open .wall-row { animation-play-state:paused }
+.paper-meta { position:relative;margin-top:-2px;background:var(--paper-wave);padding:clamp(32px,5vw,80px) 0 34px;text-align:center }
 .paper-meta h1 { max-width:1060px;margin:0 auto 22px;font:500 clamp(29px,3.6vw,59px)/1.09 "Inter Tight",system-ui,sans-serif;letter-spacing:-.045em }
 .paper-authors,.paper-units { max-width:1000px;margin:14px auto;line-height:1.7 }
-.paper-authors { font-size:clamp(16px,1.35vw,22px) }.paper-authors span,.paper-units span{display:inline-block}
+.paper-authors { font-size:clamp(16px,1.35vw,22px) }.paper-authors span{white-space:nowrap}.paper-units span{display:inline-block}
+.paper-authors a,.paper-authors a:hover,.paper-authors a:focus-visible,.paper-authors a:visited { color:inherit }
+.paper-authors a:hover { text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px }
 .paper-units {font-size:14px}.paper-units span {margin:0 .5em}.paper-meta sup{font-size:.65em;color:#32879a}
 @media(max-width:700px) and (orientation:portrait){
  .cover-robots{width:auto;height:74%;right:-13%;bottom:24%}
@@ -36,9 +35,11 @@ html[data-theme=dark] { --paper-wave:#0c1318 }
  .cover-logo{width:94%}.cover-copy p{font-size:clamp(16px,4.4vw,23px);max-width:32ch}.wide-break{display:none}
  .cover-copy dl{gap:5vw}.cover-copy dl div+div{padding-left:5vw}.cover-enter{bottom:5%}
 }
-@media(prefers-reduced-motion:reduce){.wall-row,.tide use{animation:none}.paper-cover{transition:none}}
+@media(prefers-reduced-motion:reduce){.wall-row{animation:none}.paper-cover{transition:none}}
 
 .paper-wordmark { display:block; width:min(76%,620px); height:auto; margin:0 auto 16px }
+/* The artwork has a white backing: on the dark page it turns black and the screen blend removes it. */
+[data-theme=dark] .paper-wordmark { filter:invert(1) grayscale(1) brightness(2.2); mix-blend-mode:screen }
 .paper-subtitle { display:block; max-width:920px; margin:auto; font-size:clamp(24px,2.7vw,42px); line-height:1.13; text-wrap:balance }
 
 .wordmark-flight { position:fixed; z-index:99; pointer-events:none; top:0; left:0; transform-origin:0 0; will-change:transform }
@@ -82,5 +83,5 @@ html.landing-locked { overflow:hidden; overscroll-behavior:none }
 
 .paper-contributions { display:flex;justify-content:center;flex-wrap:wrap;gap:.3em 1.4em;margin:.4em auto;font-size:14px }
 
-.paper-open .cover-enter { visibility:visible; bottom:35%; transform:rotate(180deg); z-index:1 }
+.paper-open .cover-enter { visibility:visible; bottom:20%; transform:rotate(180deg); z-index:1 }
 .title-travelling .cover-enter { visibility:hidden }

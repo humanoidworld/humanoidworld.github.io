@@ -1,0 +1,89 @@
+/* Top bar shared by the project site and the wiki in /doc/ (the wiki build copies this file).
+   On the home page it floats over the cover in white and turns solid once the cover is gone. */
+.topbar {
+  --tb-bg: rgba(255, 255, 255, 0.92); --tb-text: #5B6770; --tb-strong: #10202A; --tb-line: #E1E8EC;
+  --tb-mark: linear-gradient(90deg, #31789E, #278C83);
+  position: sticky; top: 0; z-index: 60; height: 72px;
+  background: var(--tb-bg); border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}
+:is([data-theme="dark"], .dark) .topbar { --tb-bg: rgba(12, 19, 24, 0.88); --tb-text: #A9B8C0; --tb-strong: #F2F7F9; --tb-line: #25343D; --tb-mark: linear-gradient(90deg, #6FB4D6, #63C4B8); }
+.topbar.scrolled, .topbar.open { border-bottom-color: var(--tb-line); }
+.topbar-inner { height: 100%; width: min(1280px, 100% - 2 * var(--gutter, 32px)); margin-inline: auto; display: flex; align-items: center; }
+.topbar-logo { display: block; flex: none; line-height: 0; border-radius: 4px; }
+.topbar-logo img { display: block; width: auto; height: 25px; transition: filter 0.3s ease; }
+:is([data-theme="dark"], .dark) .topbar-logo img, .topbar.on-cover .topbar-logo img { filter: brightness(0) invert(1); }
+
+.topbar-links { flex: 1; display: flex; align-items: center; gap: clamp(20px, 2.5vw, 38px); margin-left: clamp(28px, 3.9vw, 56px); }
+.topbar-links a, .topbar-links .soon {
+  position: relative; display: inline-flex; align-items: center; padding: 9px 0; white-space: nowrap;
+  font-size: 16.5px; line-height: 1.3; font-weight: 500; letter-spacing: -0.003em; text-decoration: none; color: var(--tb-text);
+  transition: color 0.2s ease;
+}
+.topbar-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; border-radius: 3px; background: var(--tb-mark);
+  transform: scaleX(0); transform-origin: left; transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.topbar .tb-icon { width: 17px; height: 17px; margin-right: 7px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.topbar .tb-icon.is-solid { fill: currentColor; stroke: none; }
+.topbar-links a:hover { color: var(--tb-strong); }
+.topbar-links a:hover::after { transform: scaleX(0.45); }
+.topbar-links a.is-active, .topbar-links a[aria-current="page"] { color: var(--tb-strong); }
+.topbar-links a.is-active::after, .topbar-links a[aria-current="page"]::after { transform: scaleX(1); }
+.topbar-end { display: flex; align-items: center; gap: inherit; margin-left: auto; }
+.topbar-links .soon em { margin-left: 7px; padding: 2px 6px 1px; border: 1px solid currentColor; border-radius: 99px; font: 500 10.5px/1.25 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.01em; opacity: 0.72; }
+
+.topbar-tools { display: flex; align-items: center; gap: 4px; margin-left: clamp(14px, 1.8vw, 26px); }
+.topbar-tools button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--tb-text); cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+.topbar-tools button:hover { color: var(--tb-strong); background: rgba(90, 130, 150, 0.14); }
+.topbar-tools svg { width: 20px; height: 20px; }
+.topbar .menu-btn { display: none; }
+.topbar .menu-btn path { transition: transform 0.25s ease; transform-origin: 12px 12px; }
+.topbar.open .menu-btn .l1 { transform: translateY(3.5px) rotate(45deg); }
+.topbar.open .menu-btn .l2 { transform: translateY(-3.5px) rotate(-45deg); }
+.topbar .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.topbar .progress span { display: block; height: 100%; background: var(--tb-mark); transform: scaleX(0); transform-origin: left; }
+.topbar a:focus-visible, .topbar button:focus-visible { outline: 2px solid #31789E; outline-offset: 4px; }
+
+/* Home page */
+.topbar.is-floating { position: fixed; left: 0; right: 0; }
+.topbar.on-cover:not(.open) {
+  --tb-text: rgba(255, 255, 255, 0.8); --tb-strong: #FFF; --tb-mark: #70DCE8;
+  background: linear-gradient(rgba(7, 13, 17, 0.72), rgba(7, 13, 17, 0)) border-box; border-bottom-color: transparent;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.topbar.on-cover.scrolled:not(.open) { background: rgba(9, 17, 23, 0.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.topbar.on-cover.open .topbar-logo img { filter: none; }
+[data-theme="dark"] .topbar.on-cover.open .topbar-logo img { filter: brightness(0) invert(1); }
+.topbar.on-cover .progress { visibility: hidden; }
+
+@media (max-width: 1260px) {
+  .topbar-logo img { height: 22px; }
+  .topbar-links { gap: clamp(15px, 1.7vw, 22px); margin-left: 28px; }
+  .topbar-links a, .topbar-links .soon { font-size: 15.5px; }
+}
+@media (min-width: 851px) and (max-width: 1140px) { .topbar-links .wide { display: none; } }
+@media (max-width: 850px) {
+  .topbar { height: 62px; }
+  .topbar-logo { margin-right: auto; }
+  .topbar-logo img { height: 22px; }
+  .topbar .menu-btn { display: grid; }
+  .topbar.has-menu .topbar-links {
+    position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 8px var(--gutter, 24px) 18px;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--tb-bg); border-bottom: 1px solid var(--tb-line); box-shadow: 0 24px 40px -28px rgba(15, 35, 45, 0.4);
+    opacity: 0; transform: translateY(-8px); visibility: hidden; pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0s linear 0.22s;
+  }
+  .topbar.has-menu.open { --tb-bg: #FFF; }
+  [data-theme="dark"] .topbar.has-menu.open { --tb-bg: #0C1318; }
+  .topbar.has-menu.open .topbar-links { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity 0.22s ease, transform 0.22s ease; }
+  .topbar.has-menu .topbar-end { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+  .topbar.has-menu .topbar-links :is(a, .soon) { padding: 13px 0; font-size: 17px; border-bottom: 1px solid var(--tb-line); }
+  .topbar.has-menu .topbar-end > :last-child { border-bottom: 0; }
+  .topbar.has-menu .topbar-links a::after { display: none; }
+  .topbar.has-menu .topbar-links a:is(.is-active, [aria-current="page"]) { color: #31789E; }
+}
+@media (prefers-reduced-motion: reduce) { .topbar, .topbar * { transition: none !important; } }
