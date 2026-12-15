@@ -31,40 +31,36 @@
   const nav = document.getElementById("nav");
   if (nav) {
     const bar = nav.querySelector(".progress span");
+    const cover = document.querySelector(".paper-cover");
     let ticking = false;
+
+    // Underline the section being read; Home stands for everything else on the page.
+    const homeLink = nav.querySelector(".topbar-links a[href='#top']");
+    const sectionLinks = $$(".topbar-links a[href^='#']", nav).filter((a) => a !== homeLink);
+    const markSection = () => {
+      if (!homeLink) return;
+      const line = window.innerHeight * 0.45;
+      let current = homeLink;
+      sectionLinks.forEach((a) => {
+        const s = document.getElementById(a.getAttribute("href").slice(1));
+        const r = s && s.getBoundingClientRect();
+        if (r && r.top <= line && r.bottom > line) current = a;
+      });
+      sectionLinks.concat(homeLink).forEach((a) => a.classList.toggle("is-active", a === current));
+    };
     const onScroll = () => {
       ticking = false;
       const y = window.scrollY || 0;
       nav.classList.toggle("scrolled", y > 8);
+      if (cover) nav.classList.toggle("on-cover", cover.getBoundingClientRect().bottom > nav.offsetHeight * 0.7);
+      markSection();
       const h = root.scrollHeight - window.innerHeight;
       if (bar) bar.style.transform = "scaleX(" + (h > 0 ? Math.min(1, Math.max(0, y / h)) : 0) + ")";
     };
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     window.addEventListener("resize", onScroll);
+    if (cover && "ResizeObserver" in window) new ResizeObserver(onScroll).observe(cover);
     onScroll();
-
-    // Current section: only for in-page links; Overview counts as part of Video in the menu.
-    const links = $$(".nav-links a[href^='#']", nav);
-    if (hasIO && links.length) {
-      const byId = {};
-      links.forEach((a) => (byId[a.getAttribute("href").slice(1)] = a));
-      const alias = { overview: "video" };
-      const watched = Object.keys(byId).concat(Object.keys(alias)).map((id) => document.getElementById(id)).filter(Boolean);
-      const spy = new IntersectionObserver((es) => {
-        es.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const id = alias[e.target.id] || e.target.id;
-          links.forEach((a) => a.classList.toggle("is-active", a === byId[id]));
-        });
-      }, { rootMargin: "-45% 0px -50% 0px" });
-      watched.forEach((s) => spy.observe(s));
-      const top = document.getElementById("top");
-      if (top) {
-        new IntersectionObserver((es) => {
-          es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.remove("is-active")); });
-        }, { rootMargin: "-45% 0px -50% 0px" }).observe(top);
-      }
-    }
 
     const menuBtn = nav.querySelector(".menu-btn");
     if (menuBtn) {
@@ -74,7 +70,7 @@
         menuBtn.setAttribute("aria-label", open ? "Close the menu" : "Open the menu");
       };
       menuBtn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
-      $$(".nav-links a", nav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+      $$(".topbar-links a", nav).forEach((a) => a.addEventListener("click", () => setMenu(false)));
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
       document.addEventListener("click", (e) => { if (nav.classList.contains("open") && !nav.contains(e.target)) setMenu(false); });
     }

@@ -59,7 +59,7 @@ function turnCover(forward) {
   arrival.alt = '';
   // Remove only the white backing while the colored wordmark crosses the cover.
   layer.innerHTML = '<svg width="0" height="0" style="position:absolute"><filter id="wordmark-key" color-interpolation-filters="sRGB"><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -4 0 0 1 3"/><feComposite in2="SourceGraphic" operator="in"/></filter></svg>';
-  arrival.style.filter = 'url(#wordmark-key)';
+  arrival.style.filter = 'url(#wordmark-key)' + (pageRoot.dataset.theme === 'dark' ? ' brightness(0) invert(1)' : '');
   const placeholder = document.createElement('span');
   placeholder.style.cssText = 'display:block;width:' + origin.width + 'px;height:' + origin.height + 'px';
   coverLogo.replaceWith(placeholder);
