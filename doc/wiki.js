@@ -156,7 +156,7 @@ const paths={
 const glyph=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 const main=group('Home')
 add(main,'home','Humanoid World',()=>authors+
-'<div class="affiliations"><span><sup>1</sup> MARS Lab, Nanyang Technological University</span> <span><sup>2</sup> University of Trento</span> <span><sup>3</sup> Sharpa</span> <span><sup>4</sup> Singapore’s Embodied AI Centre</span></div><div class="notes">* Equal contribution &nbsp; · &nbsp; † Corresponding authors</div><div class="logos">'+logos+'</div>'+
+'<div class="notes"><span>* Equal contribution</span><span>† Corresponding authors</span></div><div class="affiliations"><span><sup>1</sup> MARS Lab, Nanyang Technological University</span> <span><sup>2</sup> University of Trento</span> <span><sup>3</sup> Sharpa</span> <span><sup>4</sup> Singapore’s Embodied AI Centre</span></div><div class="logos">'+logos+'</div>'+
 '<div class="resources"><time datetime="2026-12-07">December 7, 2026</time>'+ext(paper,'arXiv')+ext(site,'Project page')+githubLink+hubLink+ext(leader,'Leaderboard')+'</div>'+
 '<figure class="overview-film"><video controls playsinline preload="metadata" data-clip="promo" aria-label="Humanoid World overview film" poster="'+pics.film_poster+'"></video></figure>'+
 '<section class="abstract" aria-label="Abstract">'+
