@@ -234,7 +234,7 @@ const hubLink=ext(assetURL,'Hugging Face')
 
 add(usage,'config','Configurations',()=>p('Use '+mono('scripts/g1.sh')+' from the repository root. The '+ref('evaluation/run.py','evaluator')+' reads the task specification and resolves the selected policy before it starts a rollout.')+
 h('Task specifications')+p('The YAML file for each task selects its scene, runner, training data, case groups and simulated time limit. A task configuration describes the physical setup. Some runners define the setup directly.')+
-table(['Task','Specification','Task configuration','Budget'],tasks.map(t=>[entry(t),taskRef(t),t.config?ref(t.config):'Runner inputs',t.budget+' s']))+
+table(['Task','Specification','Task configuration'],tasks.map(t=>[entry(t),taskRef(t),t.config?ref(t.config):'Runner inputs']))+
 h('Choose a policy')+p('Pass one '+mono('Family/checkpoint')+' with '+mono('--policy')+' or supply a JSON map keyed by exact task ID. The '+mono('reference_policy')+' field records a checkpoint name. The runner still requires an explicit selection, including for a dry run.')+
 code('printf \'%s\\n\' \'{"a11":"ACT/a11_grasp","a12":"ACT/a12_step5000"}\' > pair.json\nbash scripts/g1.sh --task a11 --task a12 --policy-map pair.json --dry-run')+
 h('Case selection')+table(['Option','Effect'],[
