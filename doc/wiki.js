@@ -202,8 +202,8 @@ code('.venv_sim/bin/python -B scripts/g1_model.py --list')+
 p('For example, download the ACT checkpoint for Rice Ball into Microwave and check that it loads. Then run the full task.')+
 code('.venv_sim/bin/python -B scripts/g1_model.py --model act --task b1 --fetch --probe\n.venv_sim/bin/python -B scripts/g1_model.py --model act --task b1 --run -- --results results/b1-full')+
 h('Training data')+
-p('Each task uses a LeRobot dataset. The task YAML specifies the dataset revision and the state and action format. See the '+ref('training/README.md','training guide')+' for preprocessing instructions.')+
-table(['Task','Hugging Face dataset','Contract'],tasks.map(t=>[entry(t),dataset(t),mono(t.contract)]))+
+p('The task configuration specifies which revision of the LeRobot dataset to use. See the '+ref('training/README.md','training guide')+' for preprocessing instructions.')+
+table(['Task','Hugging Face dataset'],tasks.map(t=>[entry(t),dataset(t)]))+
 subhead('Check the hand signals')+p('An idle hand may receive a constant command while its measured joints fluctuate slightly. Min–max normalization can amplify that noise. Inspect channels with a range below 0.02 and use the same normalization during training and inference.')+
 code('PY=.venvs/baselines/bin/python\n$PY training/check_data.py datasets/a30-umbrella-stand')+
 p('The '+mono('g1_sonic_cmd')+' contract uses commanded hand targets. '+mono('g1_sonic_dfx6')+' uses measured hand values from the same row. Shelf Box Retrieval uses '+mono('a11_grasp')+' with a right-hand grasp target.')+
