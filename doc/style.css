@@ -644,3 +644,5 @@ article .camera-preview a:is(:hover,:focus-visible) span{background:#31789e}
  }
  main[data-page] article .table table.stacked td :is(code,a){overflow-wrap:break-word}
 }
+
+main[data-page=randomization] article > .table:nth-child(1 of .table) tbody tr td:first-child{white-space:nowrap}
