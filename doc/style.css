@@ -646,3 +646,20 @@ article .camera-preview a:is(:hover,:focus-visible) span{background:#31789e}
 }
 
 main[data-page=randomization] article > .table:nth-child(1 of .table) tbody tr td:first-child{white-space:nowrap}
+
+/* Parcel camera comparisons */
+.parcel-gallery{margin:18px 0 32px}
+.parcel-gallery [role=group]{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.parcel-gallery button,.parcel-gallery select{font:550 15px/1.4 var(--body);border-radius:6px;color:var(--text);background:var(--surface);border:1px solid var(--line);padding:7px 11px;cursor:pointer}
+.parcel-gallery button[aria-pressed=true],.parcel-gallery button:hover{color:var(--highlight-text);background:var(--highlight-tint);border-color:currentColor}
+.parcel-gallery select{margin:14px 0 0;min-width:12em}
+.parcel-case p{margin:12px 0 16px}
+.parcel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.parcel-grid figure{margin:0}
+.parcel-grid img{aspect-ratio:4/3;background:var(--soft);border-radius:7px}
+.parcel-grid figcaption{margin-top:5px;font-size:15px;font-weight:550;color:var(--dim);text-wrap:balance}
+@media(max-width:600px){
+ .parcel-gallery button{font-size:14px;padding:6px 8px}
+ .parcel-grid{gap:12px 7px}
+ .parcel-grid figcaption{font-size:13px}
+}

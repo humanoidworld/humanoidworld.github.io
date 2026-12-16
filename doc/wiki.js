@@ -312,11 +312,54 @@ Object.entries(cats).map(([key,label])=>taskDirectory(key,label)).join('')+
 '<p id="no-tasks" hidden>No tasks match this filter.</p>','Overview')
 function taskCatalogText(t){return t.scene+' '+t.key}
 function sceneLink(t){return link('assets',esc(t.scene))}
+const parcelExamples=[
+ ['A · Appearance',[
+  ['light','Low light','Dim lighting makes the far doorframe harder to distinguish from the hallway walls.',['Chest','Head']],
+  ['box','Distractor','An extra carton appears on the floor to the left. The robot carries the same parcel.',['Overhead','Head']],
+  ['floor','Floor texture','Wood flooring replaces the original surface along the approach to the doorway.',['Overhead','Head']],
+  ['color','Color balance','A cool color shift changes the appearance of the hallway and parcel.',['Chest']],
+  ['exposure','Exposure','Increasing exposure by 2 EV washes out details around the doorway.',['Chest']],
+  ['noise','Blur and noise','Blur softens the edges of the parcel and noise obscures fine details.',['Chest']],
+  ['pitch','Camera pitch','Both cameras tilt down by 12°. The parcel fills more of the chest view.',['Chest','Head']]
+ ]],
+ ['B · Layout',[['layout','Starting pose','The robot starts at two different positions and headings in the same hallway.',['Chest','Head'],['Start 1','Start 2']]]],
+ ['C · Geometry',[['size','Parcel size','Compare where the hands meet the underside of the parcel as its size changes.',['External','Head'],['Smaller parcel','Larger parcel']]]],
+ ['D · Robot state',[['arms','Arm posture','One elbow moves outward while both hands continue to support the parcel. The robot faces the camera.',['Left arm','Right arm'],['Plain','Adjusted']]]],
+ ['E · Room',['080','086','082','089','kosmo'].map((key,i)=>[key,['10_080','08_086','07_082','05_089','02_Kosmo'][i],'The robot carries the parcel through a doorway in a different room. The lower row shows the first frames received by the policy.',null])]
+]
+function parcelGallery(){
+ const groups=parcelExamples.map(([name,items],i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+name+'</button>').join('')
+ const views=parcelExamples.map(([name,items],i)=>{
+  const select=items.length>1?'<select aria-label="'+name+' example">'+items.map(([,title])=>'<option>'+title+'</option>').join('')+'</select>':''
+  return '<div class="parcel-group"'+(i?' hidden':'')+'>'+select+items.map(([key,title,note,rows,columns=['Plain',title]],j)=>{
+   const labels=rows?rows.flatMap(row=>columns.map(col=>row+' · '+col)):['Doorway','Starting position','Chest camera','Head camera']
+   return '<div class="parcel-case"'+(j?' hidden':'')+'><p>'+note+'</p><div class="parcel-grid">'+labels.map((label,k)=>'<figure><img loading="lazy" tabindex="0" src="media/parcel/'+key+'-'+k+'.png" alt="'+title+' — '+label+'"><figcaption>'+label+'</figcaption></figure>').join('')+'</div></div>'
+  }).join('')+'</div>'
+ }).join('')
+ return '<div class="parcel-gallery"><div role="group" aria-label="Generalization category">'+groups+'</div>'+views+'</div>'
+}
+function setupParcelGallery(){
+ const gallery=document.querySelector('.parcel-gallery')
+ if(!gallery)return
+ const buttons=gallery.querySelectorAll('button'),groups=gallery.querySelectorAll('.parcel-group')
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  groups.forEach((g,j)=>g.hidden=i!==j)
+ })
+ groups.forEach(group=>{
+  const select=group.querySelector('select')
+  if(select){
+   select.onchange=()=>group.querySelectorAll('.parcel-case').forEach((view,i)=>view.hidden=i!==select.selectedIndex)
+   select.onchange()
+  }
+ })
+}
+
 add(sim,'randomization','Generalization Evaluation',()=>p('The full G1 evaluation covers 7,120 fixed cases across 22 tasks. Each case uses the success rule of its task. Use the same case IDs when comparing policies.')+
 h('Test conditions')+table(['Category','Parameters','Example'],[
 ['plain','Training-time randomization','Start from the task’s standard scene and case list.'],
-['A · Appearance','Lighting, exposure, camera pose and sensor effects','The garment and bottle examples below increase exposure by 2 EV.'],
-['B · Layout','Robot, object and receptacle positions','In the green garment example, the rack and hamper move 50 cm toward the bed.'],
+['A · Appearance','Lighting, exposure, camera pose and sensor effects','Tilt both cameras down by 12° or increase exposure by 2 EV.'],
+['B · Layout','Robot, object and receptacle positions','Change the starting position and heading in the same hallway.'],
 ['C · Geometry','Object dimensions and scale','Resize the object while retaining its task role.'],
 ['D · Robot state','Initial joint positions','Change the starting arm posture before the first action.'],
 ['E · Room','Scanned environment','Replace the room around the task setup.']])+
@@ -324,7 +367,7 @@ h('Parameters by task')+p('Choose a task to see the actual variables and setting
 table(['Task','Layout change','Geometry change'],tasks.map(t=>{
  const rows=suiteDetails[t.id]
  return [link(t.id+'/generalization-parameters',t.title),rows[1].map(v=>esc(v[0])).join(' · '),rows[2].map(v=>esc(v[0])+' · '+esc(v[2])).join('<br>')]
-}))+h('Head and chest views')+fig('g1-b7-green','Green Garment Collection · standard and A–E cases')+fig('g1-c6','Cross-Room Bottle Retrieval · standard and A–D cases. In B, the robot starts 35.34 cm farther along the positive X axis.')+
+}))+h('Generalization examples')+p('In '+link('parcel-carrying-through-doorway','Parcel Carrying through a Doorway')+', the robot must carry a parcel into the bedroom without hitting the doorframe. Select a category to compare the views.')+parcelGallery()+
 h('Fixed case lists')+p('19 tasks have <strong>350 cases each</strong>, with 50 plain cases, 100 in A and 50 each in B–E.')+
 p('Shelf Box Retrieval and Parcel Carrying through a Doorway each have 10 plain cases and 10 per category in A–D. Category E adds 20 cases for the shelf task (70 total) and 50 for the parcel task (100 total). Cross-Room Bottle Retrieval follows the standard split through D and has no E cases (300 total).')+
 p('Run the following check without starting a policy. Expect 22 tasks, 131 task–category combinations and 7,120 cases. Use a new filename for each export.')+code('.venv_sim/bin/python -B scripts/g1_cases.py --json g1-cases.json')+
@@ -880,6 +923,7 @@ function show(){
  }
  finishTables()
  finishExamples()
+ setupParcelGallery()
  decorateWiki(id)
 
  all('#side a').forEach(m=>{if(m.getAttribute('href')===wikiURL(id)){m.setAttribute('aria-current','page');for(let n=m.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true
