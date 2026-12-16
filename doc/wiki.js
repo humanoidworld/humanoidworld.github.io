@@ -733,8 +733,7 @@ function taskPage(t){
  const details=suiteDetails[t.id]
  return language+demo+meta({'Initial state':esc(t.initial),'Embodiment':'Unitree G1 · INSPIRE','Scene':mono(t.scene),'Task specification':taskRef(t),'Training data':dataset(t)})+
  (t.steps.length?h('Task steps')+list(t.steps.map(esc)):'')+h('Success criteria')+p(esc(t.score))+
- h('Evaluation')+p('The '+taskRef(t)+' specification sets a '+t.budget+'-second policy budget. See '+link('policy','Policy Interface & Training')+' for model setup.')+
- (details?'<div id="generalization-parameters" style="scroll-margin-top:90px">'+subhead('Generalization parameters')+(['basket-transport','chair-positioning'].includes(t.id)?p('Category D uses fixed poses. The joint ranges below show the minimum and maximum angles across the saved poses, rounded to two decimal places. Each case restores a complete pose.'):'')+variationTable(details)+'</div>':'')+
+ (details?'<div id="generalization-parameters" style="scroll-margin-top:90px">'+h('Generalization parameters')+(['basket-transport','chair-positioning'].includes(t.id)?p('Category D uses fixed poses. The joint ranges below show the minimum and maximum angles across the saved poses, rounded to two decimal places. Each case restores a complete pose.'):'')+variationTable(details)+'</div>':'')+
  p(suiteReference(t)+' · '+link('randomization','Fixed case lists')+' · '+link('evaluation','Run an evaluation')+' · '+ref('evaluation/G1_CHECKERS.md','Scoring rules'))
 }
 
