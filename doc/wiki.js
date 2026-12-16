@@ -779,10 +779,8 @@ function communityGroup(key,title,group){
  const label='Humanoid World '+group+' on '+title
  return '<figure><figcaption>'+title+'</figcaption><button type="button" class="community-qr" aria-label="Enlarge QR code for '+label+'"><span class="qr-frame qr-'+key+'"><img src="'+pics['community-'+key]+'" alt="Scan to join the '+label+'"></span></button></figure>'
 }
-add(comm,'community','Community',()=>p('Scan either QR code to join the Humanoid World community on WhatsApp or WeChat.')+
- p('Need help setting up the simulator, training a policy, or running an evaluation? Tell us where you got stuck and what you’ve tried. We’re happy to help.')+
- p('What should humanoid benchmarks test next? We’d love to hear your ideas for new tasks, evaluation metrics, and ways to test generalization.')+
- p('If you’d like to use our scenes or interactive assets in your own research, feel free to reach out to us in either group.')+
+add(comm,'community','Community',()=>p('We welcome discussion on how to evaluate humanoid loco-manipulation, including task design, success criteria, and generalization across objects and environments.')+
+ p('Contact the Humanoid World team via WhatsApp or WeChat for technical support with simulation, policy training, and evaluation, or to discuss using our scenes and interactive assets in your research.')+
  '<div class="community-groups">'+communityGroup('whatsapp','WhatsApp','community')+communityGroup('wechat','WeChat','group 1')+'</div>')
 const rank=group('Leaderboard')
 add(rank,'results','Leaderboard',()=>p('The '+ext(leader,'Humanoid World leaderboard')+' reports the experiments in the paper. For the G1 release, use the '+link('submission','evaluation report')+' to compare runs on the same case set.')+h('Simulation')+p(cite(9,'Tables 3 and 4')+' report standard and generalization results for the paper’s task selection. A full G1 evaluation covers 22 tasks and 7,120 cases.')+h('Real robots')+p('See '+link('real','Real Robot Tasks')+' for the four transfer experiments on Unitree G1.'))
